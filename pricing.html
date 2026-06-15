@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing | LaundryFresh - Affordable Laundry & Dry Cleaning Plans</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <!-- AOS Animations -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind Config Override -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#4a9eff',
+                        primaryDark: '#0f2b3d',
+                        primaryLight: '#e8f4ff',
+                    },
+                    fontFamily: {
+                        poppins: ['Poppins', 'sans-serif'],
+                        inter: ['Inter', 'sans-serif'],
+                    },
+                    borderRadius: {
+                        'xl': '1rem',
+                        '2xl': '1.5rem',
+                    },
+                    boxShadow: {
+                        'premium': '0 20px 35px -10px rgba(0, 0, 0, 0.08)',
+                        'soft': '0 2px 8px rgba(0, 0, 0, 0.04)',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="font-inter text-gray-700 bg-gray-50">
+
+    <!-- NAVBAR -->
+    <nav class="sticky top-0 bg-white z-40 shadow-soft py-3">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between flex-wrap">
+                <!-- Logo -->
+                <a href="index.html" class="flex items-center gap-2">
+                    <img src="navlogo.png" alt="LaundryFresh Logo" class="h-12 w-auto">
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <div class="hidden lg:flex items-center gap-1">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="order.html" class="nav-link">Order</a>
+                    <a href="pricing.html" class="nav-link">Pricing</a>
+                    <a href="about.html" class="nav-link">About</a>
+                    <a href="pickup-delivery.html" class="nav-link">Pickup</a>
+                    <a href="terms.html" class="nav-link">Terms</a>
+                    <a href="privacy.html" class="nav-link">Privacy</a>
+                    <a href="order.html"
+                        class="bg-primary text-white px-5 py-2 rounded-full hover:bg-primary/90 transition-smooth ml-2">
+                        <i class="bi bi-calendar-check me-1"></i> Schedule
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" class="lg:hidden text-2xl text-primaryDark p-2">
+                    <i class="bi bi-list"></i>
+                </button>
+            </div>
+
+            <!-- Mobile Navigation Menu -->
+            <div id="mobileMenu" class="hidden lg:hidden mt-4 pb-4 flex flex-col gap-2">
+                <a href="index.html" class="nav-link-mobile">Home</a>
+                <a href="order.html" class="nav-link-mobile">Order Online</a>
+                <a href="pricing.html" class="nav-link-mobile">Pricing</a>
+                <a href="about.html" class="nav-link-mobile">About</a>
+                <a href="pickup-delivery.html" class="nav-link-mobile">Pickup & Delivery</a>
+                <a href="terms.html" class="nav-link-mobile">Terms</a>
+                <a href="privacy.html" class="nav-link-mobile">Privacy</a>
+                <a href="order.html"
+                    class="bg-primary text-white text-center px-5 py-2 rounded-full hover:bg-primary/90 transition-smooth mt-2">
+                    <i class="bi bi-calendar-check me-1"></i> Schedule Pickup
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- PAGE HEADER -->
+    <section class="bg-gradient-to-r from-primaryLight to-white py-16">
+        <div class="container mx-auto px-4 text-center" data-aos="fade-up">
+            <h1 class="text-4xl lg:text-5xl font-poppins font-bold text-primaryDark mb-4">Simple, Transparent Pricing</h1>
+            <p class="text-lg text-gray-600 max-w-2xl mx-auto">No hidden fees. Pay only for what you need. Free pickup on orders $20+.</p>
+            <div class="flex flex-wrap justify-center gap-3 mt-6">
+                <span class="bg-white shadow-soft rounded-full px-4 py-2 text-sm font-medium text-primaryDark"><i class="bi bi-truck text-primary mr-1"></i> Free Pickup</span>
+                <span class="bg-white shadow-soft rounded-full px-4 py-2 text-sm font-medium text-primaryDark"><i class="bi bi-star-fill text-yellow-500 mr-1"></i> 10th Wash Free</span>
+                <span class="bg-white shadow-soft rounded-full px-4 py-2 text-sm font-medium text-primaryDark"><i class="bi bi-gem text-primary mr-1"></i> Stain Guarantee</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICE CALCULATOR SECTION -->
+    <section class="py-12 bg-white border-b border-gray-100">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto" data-aos="fade-up">
+                <div class="bg-gradient-to-r from-primaryLight to-white rounded-2xl p-6 md:p-8 shadow-premium">
+                    <h3 class="text-2xl font-poppins font-bold text-primaryDark mb-2 flex items-center gap-2">
+                        <i class="bi bi-calculator-fill text-primary"></i> Instant Price Calculator
+                    </h3>
+                    <p class="text-gray-600 mb-6">Select your service and weight to get an instant estimate</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Service Type</label>
+                            <select id="calcServiceType" class="w-full border border-gray-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary transition-smooth">
+                                <option value="1.8">Wash & Fold ($1.80/lb)</option>
+                                <option value="3.5">Dry Cleaning (starting from $3.50/item)</option>
+                                <option value="2.5">Ironing & Pressing ($2.50/item)</option>
+                                <option value="5.0">Wedding Dress Preservation ($5.00/item)</option>
+                                <option value="12.0">Comforter Cleaning ($12.00/item)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Quantity / Weight (lbs or items)</label>
+                            <input type="number" id="calcQuantity" class="w-full border border-gray-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary transition-smooth" placeholder="Enter pounds or items" step="0.5" value="10">
+                        </div>
+                        <div class="flex items-end">
+                            <button id="calculatePriceBtn" class="w-full bg-primary hover:bg-primary/90 text-white font-semibold py-3 rounded-xl transition-smooth">
+                                <i class="bi bi-calculator-fill mr-2"></i> Calculate
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl p-5 text-center">
+                        <span class="text-gray-500 text-sm">Estimated Price</span>
+                        <div class="text-4xl font-bold text-primary" id="calculatedPrice">$18.00</div>
+                        <p class="text-xs text-gray-400 mt-2" id="priceBreakdown">Based on 10 lbs of Wash & Fold</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WASH & FOLD PRICING (By Weight) -->
+    <section class="py-16 bg-gray-50/50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-3xl lg:text-4xl font-poppins font-bold text-primaryDark mb-3">Wash & Fold Pricing</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Pay by the pound — the more you wash, the more you save!</p>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" data-aos="fade-up">
+                <!-- 10 lbs -->
+                <div class="pricing-card-detailed group">
+                    <div class="relative">
+                        <div class="absolute -top-3 left-4 bg-primary/10 text-primary text-xs px-3 py-1 rounded-full">Popular</div>
+                        <div class="text-center pt-4">
+                            <i class="bi bi-basket text-5xl text-primary mb-3 block"></i>
+                            <h3 class="text-2xl font-bold text-primaryDark">10 lbs</h3>
+                            <div class="text-4xl font-bold text-primary my-3">$18</div>
+                            <p class="text-gray-500 text-sm mb-4">~ $1.80/lb</p>
+                            <hr class="my-4 border-gray-100">
+                            <ul class="text-left text-sm space-y-2 mb-6">
+                                <li class="flex items-center gap-2"><i class="bi bi-check-circle-fill text-green-500 text-sm"></i> Wash, dry, fold</li>
+                                <li class="flex items-center gap-2"><i class="bi bi-check-circle-fill text-green-500 text-sm"></i> Fresh scent included</li>
+                                <li class="flex items-center gap-2"><i class="bi bi-x-circle-fill text-gray-300 text-sm"></i> Free pickup (under $20)</li>
+                            </ul>
+                            <a href="order.html" class="block w-full border-2 border-primary text-primary py-2 rounded-full font-semibold hover:bg-primary hover:text-white transition-smooth text-center">Select Plan</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 20 lbs - Featured -->
+                <div class="pricing-card-detailed featured group relative">
+                    <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-primary text-white text-xs px-4 py-1 rounded-full">Best Value</div>
+                    <div class="text-center pt-6">
+                        <i class="bi bi-basket2-fill text-5xl text-primary mb-3 block"></i>
+                        <h3 class="text-2xl font-bold text-primaryDark">20 lbs</h3>
+                        <div class="text-4xl font-bold text-primary my-3">$32</div>
+                        <p class="text-gray-500 text-sm mb-4">~ $1.60/lb <span class="text-green-500 text-xs ml-1">Save 10%</span></p>
+                        <hr class="my-4 border-gray-100">
+                        <ul class="text-left text-sm space-y-2 mb-6">
+                            <li class="flex items-center gap-2"><i class="bi bi-check-circle-fill text-green-500 text-sm"></i> Wash, dry, fold</li>
+                            <li class="flex items-center gap-2"><i class="bi bi-check-circle-fill text-green-500 text-sm"></i> Free pickup included</li>
+                            <li class="flex items-center gap-2"><i class="bi bi-check-circle-fill text-green-500 text-sm"></i> Premium detergent</li>
+                        </ul>
+                        <a href="order.html" class="block w-full bg-primary text-white py-2 rounded-full font-semibold hover:bg-primary/90 transition-smooth text-center">Select Plan</a>
+                    </div>
+                </div>
+                
+                <!-- 30 lbs -->
+                <div class="pricing-card-detailed group">
+                    <div class="text-center">
+                        <i class="bi bi-basket3-fill text-5xl text-primary mb-3 block"></i>
+                        <h3 class="text-2xl font-bold text-primaryDark">30 lbs</h3>
+                        <div class="text-4xl font-bold text-primary my-3">$45</div>
+                        <p class="text-gray-500 text-sm mb-4">~ $1.50/lb</p>
+                        <hr class="my-4 border-gray-100">
+                        <ul class="text-left text-sm space-y-2 mb-6">
+                            <li class="flex items-center gap-2"><i class="bi bi-check-circle-fill text-green-500 text-sm"></i> Wash, dry, fold</li>
+                            <li class="flex items-center gap-2"><i class="bi bi-check-circle-fill text-green-500 text-sm"></i> Free pickup included</li>
+                            <li class="flex items-center gap-2"><i class="bi bi-check-circle-fill text-green-500 text-sm"></i> Stain treatment included</li>
+                        </ul>
+                        <a href="order.html" class="block w-full border-2 border-primary text-primary py-2 rounded-full font-semibold hover:bg-primary hover:text-white transition-smooth text-center">Select Plan</a>
+                    </div>
+                </div>
+                
+                <!-- 50 lbs -->
+                <div class="pricing-card-detailed group">
+                    <div class="text-center">
+                        <i class="bi bi-basket-fill text-5xl text-primary mb-3 block"></i>
+                        <h3 class="text-2xl font-bold text-primaryDark">50 lbs</h3>
+                        <div class="text-4xl font-bold text-primary my-3">$70</div>
+                        <p class="text-gray-500 text-sm mb-4">~ $1.40/lb</p>
+                        <hr class="my-4 border-gray-100">
+                        <ul class="text-left text-sm space-y-2 mb-6">
+                            <li class="flex items-center gap-2"><i class="bi bi-check-circle-fill text-green-500 text-sm"></i> Wash, dry, fold</li>
+                            <li class="flex items-center gap-2"><i class="bi bi-check-circle-fill text-green-500 text-sm"></i> Free pickup included</li>
+                            <li class="flex items-center gap-2"><i class="bi bi-check-circle-fill text-green-500 text-sm"></i> Express service option</li>
+                        </ul>
+                        <a href="order.html" class="block w-full border-2 border-primary text-primary py-2 rounded-full font-semibold hover:bg-primary hover:text-white transition-smooth text-center">Select Plan</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DRY CLEANING & SPECIALTY SERVICES -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-3xl lg:text-4xl font-poppins font-bold text-primaryDark mb-3">Specialty Services</h2>
+                <p class="text-gray-600">Premium care for your most valuable garments</p>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" data-aos="fade-up">
+                <div class="specialty-card">
+                    <i class="bi bi-droplet text-4xl text-primary mb-3 block"></i>
+                    <h4 class="text-xl font-bold text-primaryDark">Dry Cleaning</h4>
+                    <div class="text-2xl font-bold text-primary my-2">From $3.50</div>
+                    <p class="text-gray-500 text-sm mb-3">Per garment</p>
+                    <ul class="text-left text-xs space-y-1 mb-4">
+                        <li>✓ Suits & Blazers</li>
+                        <li>✓ Dresses & Gowns</li>
+                        <li>✓ Delicate Fabrics</li>
+                    </ul>
+                    <a href="order.html" class="text-primary text-sm font-semibold hover:underline">Learn More →</a>
+                </div>
+                
+                <div class="specialty-card">
+                    <i class="bi bi-thermometer-sun text-4xl text-primary mb-3 block"></i>
+                    <h4 class="text-xl font-bold text-primaryDark">Ironing & Pressing</h4>
+                    <div class="text-2xl font-bold text-primary my-2">From $2.50</div>
+                    <p class="text-gray-500 text-sm mb-3">Per garment</p>
+                    <ul class="text-left text-xs space-y-1 mb-4">
+                        <li>✓ Shirts & Blouses</li>
+                        <li>✓ Pants & Skirts</li>
+                        <li>✓ Professional Finish</li>
+                    </ul>
+                    <a href="order.html" class="text-primary text-sm font-semibold hover:underline">Learn More →</a>
+                </div>
+                
+                <div class="specialty-card">
+                    <i class="bi bi-tsunami text-4xl text-primary mb-3 block"></i>
+                    <h4 class="text-xl font-bold text-primaryDark">Comforter Cleaning</h4>
+                    <div class="text-2xl font-bold text-primary my-2">$12 - $25</div>
+                    <p class="text-gray-500 text-sm mb-3">Per item</p>
+                    <ul class="text-left text-xs space-y-1 mb-4">
+                        <li>✓ Queen/King Size</li>
+                        <li>✓ Down & Synthetic</li>
+                        <li>✓ Deep Sanitization</li>
+                    </ul>
+                    <a href="order.html" class="text-primary text-sm font-semibold hover:underline">Learn More →</a>
+                </div>
+                
+                <div class="specialty-card">
+                    <i class="bi bi-gem text-4xl text-primary mb-3 block"></i>
+                    <h4 class="text-xl font-bold text-primaryDark">Wedding Dress</h4>
+                    <div class="text-2xl font-bold text-primary my-2">$149</div>
+                    <p class="text-gray-500 text-sm mb-3">Preservation</p>
+                    <ul class="text-left text-xs space-y-1 mb-4">
+                        <li>✓ Museum-Quality Box</li>
+                        <li>✓ Stain Removal</li>
+                        <li>✓ Lifetime Warranty</li>
+                    </ul>
+                    <a href="order.html" class="text-primary text-sm font-semibold hover:underline">Learn More →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SUBSCRIPTION PLANS -->
+    <section class="py-16 bg-gradient-to-br from-primaryLight to-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-3xl lg:text-4xl font-poppins font-bold text-primaryDark mb-3">Subscription Plans</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Save more with our flexible subscription plans. Cancel anytime.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto" data-aos="fade-up">
+                <!-- Weekly Plan -->
+                <div class="subscription-plan">
+                    <div class="text-center">
+                        <i class="bi bi-calendar-week text-5xl text-primary mb-3 block"></i>
+                        <h3 class="text-2xl font-bold text-primaryDark">Weekly</h3>
+                        <div class="text-3xl font-bold text-primary my-3">$45 <span class="text-base text-gray-500">/week</span></div>
+                        <p class="text-gray-500 text-sm mb-4">Billed weekly • Cancel anytime</p>
+                    </div>
+                    <hr class="my-4 border-gray-100">
+                    <ul class="space-y-2 text-sm mb-6">
+                        <li class="flex items-center gap-2"><i class="bi bi-check-lg text-green-500"></i> Up to 20 lbs per week</li>
+                        <li class="flex items-center gap-2"><i class="bi bi-check-lg text-green-500"></i> Free pickup & delivery</li>
+                        <li class="flex items-center gap-2"><i class="bi bi-check-lg text-green-500"></i> Priority processing</li>
+                        <li class="flex items-center gap-2"><i class="bi bi-check-lg text-green-500"></i> Stain treatment included</li>
+                    </ul>
+                    <a href="order.html" class="block w-full border-2 border-primary text-primary py-3 rounded-xl font-semibold hover:bg-primary hover:text-white transition-smooth text-center">Subscribe Now</a>
+                </div>
+                
+                <!-- Bi-Weekly Plan (Featured) -->
+                <div class="subscription-plan featured relative">
+                    <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-primary text-white text-xs px-4 py-1 rounded-full">Best Seller</div>
+                    <div class="text-center pt-4">
+                        <i class="bi bi-calendar2-week text-5xl text-primary mb-3 block"></i>
+                        <h3 class="text-2xl font-bold text-primaryDark">Bi-Weekly</h3>
+                        <div class="text-3xl font-bold text-primary my-3">$85 <span class="text-base text-gray-500">/2 weeks</span></div>
+                        <p class="text-gray-500 text-sm mb-4">Save $5 per cycle • Cancel anytime</p>
+                    </div>
+                    <hr class="my-4 border-gray-100">
+                    <ul class="space-y-2 text-sm mb-6">
+                        <li class="flex items-center gap-2"><i class="bi bi-check-lg text-green-500"></i> Up to 25 lbs each pickup</li>
+                        <li class="flex items-center gap-2"><i class="bi bi-check-lg text-green-500"></i> Free pickup & delivery</li>
+                        <li class="flex items-center gap-2"><i class="bi bi-check-lg text-green-500"></i> Express turnaround (24h)</li>
+                        <li class="flex items-center gap-2"><i class="bi bi-check-lg text-green-500"></i> Eco-friendly detergent</li>
+                    </ul>
+                    <a href="order.html" class="block w-full bg-primary text-white py-3 rounded-xl font-semibold hover:bg-primary/90 transition-smooth text-center">Subscribe Now</a>
+                </div>
+                
+                <!-- Monthly Plan -->
+                <div class="subscription-plan">
+                    <div class="text-center">
+                        <i class="bi bi-calendar-month text-5xl text-primary mb-3 block"></i>
+                        <h3 class="text-2xl font-bold text-primaryDark">Monthly</h3>
+                        <div class="text-3xl font-bold text-primary my-3">$160 <span class="text-base text-gray-500">/month</span></div>
+                        <p class="text-gray-500 text-sm mb-4">Save $20/month • Cancel anytime</p>
+                    </div>
+                    <hr class="my-4 border-gray-100">
+                    <ul class="space-y-2 text-sm mb-6">
+                        <li class="flex items-center gap-2"><i class="bi bi-check-lg text-green-500"></i> 4 cycles, up to 30 lbs each</li>
+                        <li class="flex items-center gap-2"><i class="bi bi-check-lg text-green-500"></i> Free pickup & delivery</li>
+                        <li class="flex items-center gap-2"><i class="bi bi-check-lg text-green-500"></i> Premium fabric care</li>
+                        <li class="flex items-center gap-2"><i class="bi bi-check-lg text-green-500"></i> 10% off additional services</li>
+                    </ul>
+                    <a href="order.html" class="block w-full border-2 border-primary text-primary py-3 rounded-xl font-semibold hover:bg-primary hover:text-white transition-smooth text-center">Subscribe Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICE COMPARISON TABLE -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-3xl lg:text-4xl font-poppins font-bold text-primaryDark mb-3">Compare Our Plans</h2>
+                <p class="text-gray-600">Find the perfect plan for your lifestyle</p>
+            </div>
+            
+            <div class="overflow-x-auto" data-aos="fade-up">
+                <table class="w-full border-collapse">
+                    <thead>
+                        <tr class="bg-primaryDark text-white">
+                            <th class="p-4 text-left rounded-tl-xl">Features</th>
+                            <th class="p-4 text-center">Basic</th>
+                            <th class="p-4 text-center bg-primary">Standard</th>
+                            <th class="p-4 text-center">Premium</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white">
+                        <tr class="border-b border-gray-100">
+                            <td class="p-4 font-semibold">Max Weight</td>
+                            <td class="p-4 text-center">10 lbs</td>
+                            <td class="p-4 text-center bg-primaryLight/30">20 lbs</td>
+                            <td class="p-4 text-center">30 lbs</td>
+                        </tr>
+                        <tr class="border-b border-gray-100">
+                            <td class="p-4 font-semibold">Price per Order</td>
+                            <td class="p-4 text-center">$18</td>
+                            <td class="p-4 text-center bg-primaryLight/30">$32</td>
+                            <td class="p-4 text-center">$45</td>
+                        </tr>
+                        <tr class="border-b border-gray-100">
+                            <td class="p-4 font-semibold">Free Pickup</td>
+                            <td class="p-4 text-center"><i class="bi bi-x-lg text-red-400"></i></td>
+                            <td class="p-4 text-center bg-primaryLight/30"><i class="bi bi-check-lg text-green-500"></i></td>
+                            <td class="p-4 text-center"><i class="bi bi-check-lg text-green-500"></i></td>
+                        </tr>
+                        <tr class="border-b border-gray-100">
+                            <td class="p-4 font-semibold">Ironing Included</td>
+                            <td class="p-4 text-center"><i class="bi bi-x-lg text-red-400"></i></td>
+                            <td class="p-4 text-center bg-primaryLight/30"><i class="bi bi-check-lg text-green-500"></i></td>
+                            <td class="p-4 text-center"><i class="bi bi-check-lg text-green-500"></i></td>
+                        </tr>
+                        <tr class="border-b border-gray-100">
+                            <td class="p-4 font-semibold">Stain Treatment</td>
+                            <td class="p-4 text-center">Basic</td>
+                            <td class="p-4 text-center bg-primaryLight/30">Advanced</td>
+                            <td class="p-4 text-center">Premium</td>
+                        </tr>
+                        <tr class="border-b border-gray-100">
+                            <td class="p-4 font-semibold">Turnaround Time</td>
+                            <td class="p-4 text-center">48h</td>
+                            <td class="p-4 text-center bg-primaryLight/30">24h</td>
+                            <td class="p-4 text-center">12h (Express)</td>
+                        </tr>
+                        <tr class="border-b border-gray-100">
+                            <td class="p-4 font-semibold">Eco-Friendly Option</td>
+                            <td class="p-4 text-center"><i class="bi bi-check-lg text-green-500"></i></td>
+                            <td class="p-4 text-center bg-primaryLight/30"><i class="bi bi-check-lg text-green-500"></i></td>
+                            <td class="p-4 text-center"><i class="bi bi-check-lg text-green-500"></i></td>
+                        </tr>
+                        <tr>
+                            <td class="p-4 font-semibold rounded-bl-xl"></td>
+                            <td class="p-4 text-center"><a href="order.html" class="text-primary font-semibold hover:underline">Select →</a></td>
+                            <td class="p-4 text-center bg-primaryLight/30"><a href="order.html" class="text-primary font-semibold hover:underline">Select →</a></td>
+                            <td class="p-4 text-center rounded-br-xl"><a href="order.html" class="text-primary font-semibold hover:underline">Select →</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- LOYALTY & DISCOUNT INFO -->
+    <section class="py-12 bg-primaryLight/30">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white rounded-xl p-6 text-center shadow-soft" data-aos="fade-up">
+                    <i class="bi bi-star-fill text-yellow-500 text-3xl mb-3 block"></i>
+                    <h4 class="font-bold text-primaryDark text-lg">Loyalty Program</h4>
+                    <p class="text-sm text-gray-600 mt-2">Get your <strong>10th wash FREE</strong>! Earn 1 point per dollar spent.</p>
+                </div>
+                <div class="bg-white rounded-xl p-6 text-center shadow-soft" data-aos="fade-up" data-aos-delay="100">
+                    <i class="bi bi-tag-fill text-primary text-3xl mb-3 block"></i>
+                    <h4 class="font-bold text-primaryDark text-lg">First Order Discount</h4>
+                    <p class="text-sm text-gray-600 mt-2">Use code <strong class="text-primary">LAUNDRY20</strong> for 20% off your first order.</p>
+                </div>
+                <div class="bg-white rounded-xl p-6 text-center shadow-soft" data-aos="fade-up" data-aos-delay="200">
+                    <i class="bi bi-people-fill text-primary text-3xl mb-3 block"></i>
+                    <h4 class="font-bold text-primaryDark text-lg">Refer a Friend</h4>
+                    <p class="text-sm text-gray-600 mt-2">Get $10 credit for each friend who signs up!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ - Pricing Related -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-3xl lg:text-4xl font-poppins font-bold text-primaryDark mb-3">Pricing FAQs</h2>
+                <p class="text-gray-600">Have questions about our pricing? We've got answers.</p>
+            </div>
+            
+            <div class="max-w-3xl mx-auto space-y-4" data-aos="fade-up">
+                <div class="faq-item">
+                    <button class="faq-question w-full text-left p-4 font-semibold flex justify-between items-center">
+                        <span><i class="bi bi-question-circle text-primary mr-2"></i> How is the weight calculated?</span>
+                        <i class="bi bi-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer hidden p-4 pt-0 text-gray-600">We weigh your laundry upon pickup using certified scales. You only pay for the actual weight of your clean laundry. We're transparent about all measurements.</div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question w-full text-left p-4 font-semibold flex justify-between items-center">
+                        <span><i class="bi bi-question-circle text-primary mr-2"></i> Are there any hidden fees?</span>
+                        <i class="bi bi-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer hidden p-4 pt-0 text-gray-600">No hidden fees! The price you see is the price you pay. Free pickup on orders over $20, small orders under $20 have a $4.99 delivery fee.</div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question w-full text-left p-4 font-semibold flex justify-between items-center">
+                        <span><i class="bi bi-question-circle text-primary mr-2"></i> Can I pause or cancel my subscription?</span>
+                        <i class="bi bi-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer hidden p-4 pt-0 text-gray-600">Yes! You can pause, skip, or cancel your subscription anytime through your account dashboard or by contacting our support team. No cancellation fees.</div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question w-full text-left p-4 font-semibold flex justify-between items-center">
+                        <span><i class="bi bi-question-circle text-primary mr-2"></i> Do you offer discounts for bulk or commercial accounts?</span>
+                        <i class="bi bi-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer hidden p-4 pt-0 text-gray-600">Absolutely! We offer special rates for businesses, hotels, and restaurants. Contact our commercial team for a customized quote based on your volume.</div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question w-full text-left p-4 font-semibold flex justify-between items-center">
+                        <span><i class="bi bi-question-circle text-primary mr-2"></i> How does the loyalty program work?</span>
+                        <i class="bi bi-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer hidden p-4 pt-0 text-gray-600">Earn 1 point for every $1 spent. Collect 9 stamps (or 900 points) and your 10th wash is FREE! Points never expire.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA SECTION -->
+    <section class="py-16 bg-primaryDark">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl font-poppins font-bold text-white mb-4">Ready to Experience Premium Laundry Service?</h2>
+            <p class="text-primaryLight mb-6 max-w-2xl mx-auto">Join thousands of satisfied customers who trust us with their garments.</p>
+            <a href="order.html" class="inline-flex bg-primary hover:bg-primary/90 text-white px-8 py-3 rounded-full font-semibold transition-smooth items-center gap-2">
+                <i class="bi bi-calendar-check"></i> Schedule Your First Pickup
+                <i class="bi bi-arrow-right"></i>
+            </a>
+            <p class="text-primaryLight/60 text-sm mt-4">20% off your first order with code: LAUNDRY20</p>
+        </div>
+    </section>
+
+<!-- FOOTER -->
+<footer class="bg-primaryDark text-gray-300 pt-12 pb-6">
+    <div class="container mx-auto px-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <!-- Logo & Company Info -->
+            <div>
+                <div class="flex items-center gap-2 mb-3">
+                    <img src="footerlogo.png" alt="LaundryFresh Logo" class="h-12 w-auto">
+                </div>
+                <p class="text-sm leading-relaxed">Premium care for your wardrobe. Eco-friendly, same-day service, free pickup & delivery.</p>
+                <div class="mt-4 space-y-2 text-sm">
+                    <p class="flex items-center gap-2"><i class="bi bi-telephone-fill text-primary w-5"></i> [PHONE] +1 (555) 123-4567</p>
+                    <p class="flex items-center gap-2"><i class="bi bi-envelope-fill text-primary w-5"></i> [EMAIL] hello@laundryfresh.com</p>
+                    <p class="flex items-center gap-2"><i class="bi bi-geo-alt-fill text-primary w-5"></i> [ADDRESS] 123 Clean Avenue, Suite 200</p>
+                </div>
+            </div>
+            
+            <!-- Quick Links -->
+            <div>
+                <h6 class="text-white font-semibold text-lg mb-4">Quick Links</h6>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="index.html" class="hover:text-white transition flex items-center gap-2"><i class="bi bi-chevron-right text-primary text-xs"></i> Home</a></li>
+                    <li><a href="order.html" class="hover:text-white transition flex items-center gap-2"><i class="bi bi-chevron-right text-primary text-xs"></i> Order Online</a></li>
+                    <li><a href="pricing.html" class="hover:text-white transition flex items-center gap-2"><i class="bi bi-chevron-right text-primary text-xs"></i> Pricing</a></li>
+                    <li><a href="about.html" class="hover:text-white transition flex items-center gap-2"><i class="bi bi-chevron-right text-primary text-xs"></i> About Us</a></li>
+                    <li><a href="pickup-delivery.html" class="hover:text-white transition flex items-center gap-2"><i class="bi bi-chevron-right text-primary text-xs"></i> Pickup & Delivery</a></li>
+                </ul>
+            </div>
+            
+            <!-- Services -->
+            <div>
+                <h6 class="text-white font-semibold text-lg mb-4">Our Services</h6>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="#" class="hover:text-white transition flex items-center gap-2"><i class="bi bi-chevron-right text-primary text-xs"></i> Wash & Fold</a></li>
+                    <li><a href="#" class="hover:text-white transition flex items-center gap-2"><i class="bi bi-chevron-right text-primary text-xs"></i> Dry Cleaning</a></li>
+                    <li><a href="#" class="hover:text-white transition flex items-center gap-2"><i class="bi bi-chevron-right text-primary text-xs"></i> Ironing & Pressing</a></li>
+                    <li><a href="#" class="hover:text-white transition flex items-center gap-2"><i class="bi bi-chevron-right text-primary text-xs"></i> Commercial Laundry</a></li>
+                    <li><a href="#" class="hover:text-white transition flex items-center gap-2"><i class="bi bi-chevron-right text-primary text-xs"></i> Wedding Dress Preservation</a></li>
+                </ul>
+            </div>
+            
+            <!-- Service Areas & Social -->
+            <div>
+                <h6 class="text-white font-semibold text-lg mb-4">Service Areas</h6>
+                <p class="text-sm leading-relaxed">[NEIGHBORHOODS] Downtown, Uptown, Westside, Eastside, Midtown, Riverside, Oakwood, Brookline</p>
+                <div class="flex gap-3 mt-4">
+                    <a href="#" class="bg-white/10 w-9 h-9 rounded-full flex items-center justify-center hover:bg-primary transition-all hover:scale-110">
+                        <i class="bi bi-facebook text-sm"></i>
+                    </a>
+                    <a href="#" class="bg-white/10 w-9 h-9 rounded-full flex items-center justify-center hover:bg-primary transition-all hover:scale-110">
+                        <i class="bi bi-instagram text-sm"></i>
+                    </a>
+                    <a href="#" class="bg-white/10 w-9 h-9 rounded-full flex items-center justify-center hover:bg-primary transition-all hover:scale-110">
+                        <i class="bi bi-twitter-x text-sm"></i>
+                    </a>
+                    <a href="#" class="bg-white/10 w-9 h-9 rounded-full flex items-center justify-center hover:bg-primary transition-all hover:scale-110">
+                        <i class="bi bi-linkedin text-sm"></i>
+                    </a>
+                </div>
+                <div class="mt-4 pt-4 border-t border-gray-700">
+                    <p class="text-xs text-gray-400 flex items-center gap-1"><i class="bi bi-star-fill text-yellow-500 text-xs"></i> 10th Wash Free - Join Loyalty Program</p>
+                </div>
+            </div>
+        </div>
+        
+        <hr class="my-6 border-gray-700">
+        
+        <div class="flex flex-col md:flex-row justify-between items-center gap-3 text-center text-sm text-gray-400">
+            <p>&copy; 2025 LaundryFresh — Clean, fresh, smells-like-lavender vibes. All rights reserved.</p>
+            <div class="flex gap-4">
+                <a href="terms.html" class="hover:text-white transition">Terms</a>
+                <a href="privacy.html" class="hover:text-white transition">Privacy</a>
+                <a href="#" class="hover:text-white transition">Cookie Policy</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+    <!-- Mobile Order Button -->
+    <a href="order.html" class="fixed bottom-5 left-5 right-5 md:hidden bg-primary text-white text-center py-3 rounded-full font-semibold shadow-lg z-40"><i class="bi bi-cart-fill mr-2"></i> Order Now</a>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/15551234567?text=Hello!%20I%20want%20to%20book%20a%20laundry%20service." target="_blank" class="fixed bottom-5 right-5 bg-[#25d366] text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-smooth z-40"><i class="bi bi-whatsapp text-2xl"></i></a>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ once: true, offset: 100, duration: 800 });
+        
+        // Mobile menu toggle
+        const mobileBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        if (mobileBtn && mobileMenu) {
+            mobileBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+        }
+        
+        // Price Calculator
+        const calcService = document.getElementById('calcServiceType');
+        const calcQuantity = document.getElementById('calcQuantity');
+        const calculateBtn = document.getElementById('calculatePriceBtn');
+        const calculatedPrice = document.getElementById('calculatedPrice');
+        const priceBreakdown = document.getElementById('priceBreakdown');
+        
+        function updatePrice() {
+            const rate = parseFloat(calcService.value);
+            const quantity = parseFloat(calcQuantity.value) || 0;
+            const total = rate * quantity;
+            calculatedPrice.textContent = `$${total.toFixed(2)}`;
+            
+            const serviceText = calcService.options[calcService.selectedIndex]?.text.split(' (')[0];
+            priceBreakdown.textContent = `Based on ${quantity} ${quantity === 1 ? 'item' : (calcService.value === '1.8' ? 'lbs' : 'items')} of ${serviceText}`;
+        }
+        
+        calculateBtn.addEventListener('click', updatePrice);
+        calcService.addEventListener('change', updatePrice);
+        calcQuantity.addEventListener('input', updatePrice);
+        
+        // Initial calculation
+        updatePrice();
+        
+        // FAQ accordion
+        document.querySelectorAll('.faq-question').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const answer = btn.nextElementSibling;
+                answer.classList.toggle('hidden');
+                const icon = btn.querySelector('i:last-child');
+                icon.classList.toggle('bi-chevron-down');
+                icon.classList.toggle('bi-chevron-up');
+            });
+        });
+    </script>
+</body>
+
+</html>

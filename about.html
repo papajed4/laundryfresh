@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | LaundryFresh - Our Story & Eco-Friendly Mission</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <!-- AOS Animations -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Poppins:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind Config Override -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#4a9eff',
+                        primaryDark: '#0f2b3d',
+                        primaryLight: '#e8f4ff',
+                    },
+                    fontFamily: {
+                        poppins: ['Poppins', 'sans-serif'],
+                        inter: ['Inter', 'sans-serif'],
+                    },
+                    borderRadius: {
+                        'xl': '1rem',
+                        '2xl': '1.5rem',
+                    },
+                    boxShadow: {
+                        'premium': '0 20px 35px -10px rgba(0, 0, 0, 0.08)',
+                        'soft': '0 2px 8px rgba(0, 0, 0, 0.04)',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="font-inter text-gray-700 bg-white">
+
+    <!-- NAVBAR -->
+    <nav class="sticky top-0 bg-white z-40 shadow-soft py-3">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between flex-wrap">
+                <!-- Logo -->
+                <a href="index.html" class="flex items-center gap-2">
+                    <img src="navlogo.png" alt="LaundryFresh Logo" class="h-12 w-auto">
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <div class="hidden lg:flex items-center gap-1">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="order.html" class="nav-link">Order</a>
+                    <a href="pricing.html" class="nav-link">Pricing</a>
+                    <a href="about.html" class="nav-link">About</a>
+                    <a href="pickup-delivery.html" class="nav-link">Pickup</a>
+                    <a href="terms.html" class="nav-link">Terms</a>
+                    <a href="privacy.html" class="nav-link">Privacy</a>
+                    <a href="order.html"
+                        class="bg-primary text-white px-5 py-2 rounded-full hover:bg-primary/90 transition-smooth ml-2">
+                        <i class="bi bi-calendar-check me-1"></i> Schedule
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" class="lg:hidden text-2xl text-primaryDark p-2">
+                    <i class="bi bi-list"></i>
+                </button>
+            </div>
+
+            <!-- Mobile Navigation Menu -->
+            <div id="mobileMenu" class="hidden lg:hidden mt-4 pb-4 flex flex-col gap-2">
+                <a href="index.html" class="nav-link-mobile">Home</a>
+                <a href="order.html" class="nav-link-mobile">Order Online</a>
+                <a href="pricing.html" class="nav-link-mobile">Pricing</a>
+                <a href="about.html" class="nav-link-mobile">About</a>
+                <a href="pickup-delivery.html" class="nav-link-mobile">Pickup & Delivery</a>
+                <a href="terms.html" class="nav-link-mobile">Terms</a>
+                <a href="privacy.html" class="nav-link-mobile">Privacy</a>
+                <a href="order.html"
+                    class="bg-primary text-white text-center px-5 py-2 rounded-full hover:bg-primary/90 transition-smooth mt-2">
+                    <i class="bi bi-calendar-check me-1"></i> Schedule Pickup
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="relative h-[500px] flex items-center overflow-hidden">
+        <div class="absolute inset-0">
+            <img src="https://placehold.co/1920x800/F0F7FF/4a9eff?text=Laundry+Team" alt="Our Laundry Team"
+                class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-primaryDark/70"></div>
+        </div>
+        <div class="container mx-auto px-4 relative z-10 text-center" data-aos="fade-up">
+            <h1 class="text-4xl lg:text-6xl font-poppins font-bold text-white mb-4">Our Story</h1>
+            <p class="text-xl text-primaryLight max-w-2xl mx-auto">Premium care, eco-friendly mission, and a passion for
+                making laundry effortless</p>
+            <div class="flex flex-wrap justify-center gap-3 mt-6">
+                <span class="bg-white/20 backdrop-blur-sm rounded-full px-4 py-2 text-sm text-white"><i
+                        class="bi bi-flower2 mr-1"></i> Eco-Friendly</span>
+                <span class="bg-white/20 backdrop-blur-sm rounded-full px-4 py-2 text-sm text-white"><i
+                        class="bi bi-truck mr-1"></i> Free Pickup</span>
+                <span class="bg-white/20 backdrop-blur-sm rounded-full px-4 py-2 text-sm text-white"><i
+                        class="bi bi-star-fill mr-1 text-yellow-400"></i> 10th Wash Free</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- OUR MISSION & VISION -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12" data-aos="fade-up">
+                <div class="bg-gradient-to-br from-primaryLight to-white rounded-2xl p-8 shadow-premium">
+                    <div class="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mb-6">
+                        <i class="bi bi-bullseye text-3xl text-primary"></i>
+                    </div>
+                    <h3 class="text-2xl font-poppins font-bold text-primaryDark mb-4">Our Mission</h3>
+                    <p class="text-gray-600 leading-relaxed">To deliver fast, premium-quality laundry services that save
+                        our customers time, reduce stress, and provide unmatched convenience through professional care
+                        and reliable door-to-door service. We believe that clean clothes should never be a hassle.</p>
+                </div>
+                <div class="bg-gradient-to-br from-primaryLight to-white rounded-2xl p-8 shadow-premium"
+                    data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mb-6">
+                        <i class="bi bi-eye-fill text-3xl text-primary"></i>
+                    </div>
+                    <h3 class="text-2xl font-poppins font-bold text-primaryDark mb-4">Our Vision</h3>
+                    <p class="text-gray-600 leading-relaxed">To become the most trusted laundry brand, known for
+                        innovation, modern service delivery, and exceptional customer satisfaction in every pickup,
+                        wash, and delivery. We envision a world where laundry is effortless and eco-friendly.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- OUR STORY / COMPANY STORY -->
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row items-center gap-12">
+                <div class="lg:w-1/2" data-aos="fade-right">
+                    <img src="https://placehold.co/600x500/F0F7FF/4a9eff?text=Our+Journey" alt="Our Journey"
+                        class="rounded-2xl shadow-premium w-full">
+                </div>
+                <div class="lg:w-1/2" data-aos="fade-left">
+                    <div
+                        class="inline-flex items-center gap-2 bg-primaryLight text-primary px-4 py-2 rounded-full mb-4">
+                        <i class="bi bi-clock-history"></i>
+                        <span class="text-sm font-medium">Est. 2020</span>
+                    </div>
+                    <h2 class="text-3xl lg:text-4xl font-poppins font-bold text-primaryDark mb-4">How LaundryFresh Began
+                    </h2>
+                    <p class="text-gray-600 mb-4 leading-relaxed">Founded in 2020, LaundryFresh started with a simple
+                        goal: to make laundry hassle-free for busy people. We noticed how time-consuming and stressful
+                        laundry could be, and we wanted to offer a solution that is fast, reliable, and professional.
+                    </p>
+                    <p class="text-gray-600 mb-4 leading-relaxed">What began as a small operation with just two delivery
+                        drivers has grown into one of the most trusted laundry services, serving thousands of happy
+                        customers across the city. Our team is passionate about caring for your clothes as if they were
+                        our own.</p>
+                    <p class="text-gray-600 leading-relaxed">From delicate fabrics to everyday wear, we ensure every
+                        garment is cleaned, folded, and delivered with the highest standard. <strong
+                            class="text-primaryDark">Our mission is simple: save your time, protect your clothes, and
+                            make laundry the easiest part of your week.</strong></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHAT MAKES US DIFFERENT (6 Features) -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-3xl lg:text-4xl font-poppins font-bold text-primaryDark mb-3">What Makes Us Different
+                </h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">We pride ourselves on providing a laundry service that is
+                    reliable, efficient, and customer-focused.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" data-aos="fade-up">
+                <div class="feature-card">
+                    <div class="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center mb-4">
+                        <i class="bi bi-clock-fill text-2xl text-primary"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-primaryDark mb-2">Fast Turnaround</h3>
+                    <p class="text-gray-500">Get your laundry cleaned, folded, and delivered in record time. Same-day
+                        service available for early birds.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center mb-4">
+                        <i class="bi bi-cash-stack text-2xl text-primary"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-primaryDark mb-2">Affordable Pricing</h3>
+                    <p class="text-gray-500">High-quality service without breaking the bank. Transparent pricing with no
+                        hidden fees.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center mb-4">
+                        <i class="bi bi-award-fill text-2xl text-primary"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-primaryDark mb-2">High-Quality Cleaning</h3>
+                    <p class="text-gray-500">Delicate care for every garment, from shirts to premium fabrics. Stain
+                        guarantee included.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center mb-4">
+                        <i class="bi bi-truck text-2xl text-primary"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-primaryDark mb-2">Free Pickup & Delivery</h3>
+                    <p class="text-gray-500">We come to your door and deliver freshly cleaned clothes at your
+                        convenience. Free on orders $20+.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center mb-4">
+                        <i class="bi bi-recycle text-2xl text-primary"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-primaryDark mb-2">Eco-Friendly</h3>
+                    <p class="text-gray-500">We use environmentally safe detergents that are gentle on fabrics and
+                        nature. Hypoallergenic options available.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center mb-4">
+                        <i class="bi bi-people-fill text-2xl text-primary"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-primaryDark mb-2">Trusted by Families</h3>
+                    <p class="text-gray-500">Busy students, professionals, and families rely on us for consistent,
+                        dependable laundry service.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ECO-FRIENDLY MISSION SECTION -->
+    <section class="py-20 bg-gradient-to-r from-green-50 to-emerald-50">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row-reverse items-center gap-12">
+                <div class="lg:w-1/2" data-aos="fade-left">
+                    <div class="inline-flex items-center gap-2 bg-green-100 text-green-700 px-4 py-2 rounded-full mb-4">
+                        <i class="bi bi-flower2"></i>
+                        <span class="text-sm font-medium">Our Eco Commitment</span>
+                    </div>
+                    <h2 class="text-3xl lg:text-4xl font-poppins font-bold text-primaryDark mb-4">Eco-Friendly Cleaning
+                        Mission</h2>
+                    <p class="text-gray-600 mb-4 leading-relaxed">We believe that clean clothes shouldn't come at the
+                        cost of a clean planet. That's why we've made a commitment to use only eco-friendly,
+                        biodegradable, and hypoallergenic detergents in all our services.</p>
+                    <ul class="space-y-3 mb-6">
+                        <li class="flex items-center gap-3"><i
+                                class="bi bi-check-circle-fill text-green-500 text-xl"></i> <span>Plant-based,
+                                biodegradable formulas</span></li>
+                        <li class="flex items-center gap-3"><i
+                                class="bi bi-check-circle-fill text-green-500 text-xl"></i> <span>Energy-efficient
+                                washing machines</span></li>
+                        <li class="flex items-center gap-3"><i
+                                class="bi bi-check-circle-fill text-green-500 text-xl"></i> <span>Hypoallergenic options
+                                for sensitive skin</span></li>
+                        <li class="flex items-center gap-3"><i
+                                class="bi bi-check-circle-fill text-green-500 text-xl"></i> <span>Carbon-neutral
+                                delivery options</span></li>
+                        <li class="flex items-center gap-3"><i
+                                class="bi bi-check-circle-fill text-green-500 text-xl"></i> <span>Recyclable, minimal
+                                packaging</span></li>
+                    </ul>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="bg-white rounded-full px-4 py-2 text-sm font-medium shadow-soft"><i
+                                class="bi bi-patch-check-fill text-primary mr-1"></i> Certified Green Cleaner</span>
+                        <span class="bg-white rounded-full px-4 py-2 text-sm font-medium shadow-soft"><i
+                                class="bi bi-tree-fill text-primary mr-1"></i> Carbon Neutral Partner</span>
+                    </div>
+                </div>
+                <div class="lg:w-1/2" data-aos="fade-right">
+                    <img src="https://placehold.co/600x500/FFFFFF/4a9eff?text=Eco+Friendly+Cleaning"
+                        alt="Eco-Friendly Cleaning" class="rounded-2xl shadow-premium w-full">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MEET THE TEAM -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-3xl lg:text-4xl font-poppins font-bold text-primaryDark mb-3">Meet Our Team</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Behind every perfectly cleaned garment is a team of
+                    passionate, skilled professionals dedicated to quality and customer satisfaction.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" data-aos="fade-up">
+                <div class="team-card text-center">
+                    <div class="w-32 h-32 mx-auto mb-4 rounded-full overflow-hidden border-4 border-primary/20">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Sarah Johnson"
+                            class="w-full h-full object-cover">
+                    </div>
+                    <h4 class="text-xl font-bold text-primaryDark">Sarah Johnson</h4>
+                    <p class="text-primary text-sm font-medium mb-2">Operations Manager</p>
+                    <p class="text-gray-500 text-sm">Ensures every laundry process runs smoothly, from sorting to
+                        delivery.</p>
+                </div>
+                <div class="team-card text-center">
+                    <div class="w-32 h-32 mx-auto mb-4 rounded-full overflow-hidden border-4 border-primary/20">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Michael Ade"
+                            class="w-full h-full object-cover">
+                    </div>
+                    <h4 class="text-xl font-bold text-primaryDark">Michael Ade</h4>
+                    <p class="text-primary text-sm font-medium mb-2">Lead Fabric Specialist</p>
+                    <p class="text-gray-500 text-sm">Expert in fabric care, stain removal, and garment preservation.</p>
+                </div>
+                <div class="team-card text-center">
+                    <div class="w-32 h-32 mx-auto mb-4 rounded-full overflow-hidden border-4 border-primary/20">
+                        <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Jane Oloye"
+                            class="w-full h-full object-cover">
+                    </div>
+                    <h4 class="text-xl font-bold text-primaryDark">Jane Oloye</h4>
+                    <p class="text-primary text-sm font-medium mb-2">Customer Care Lead</p>
+                    <p class="text-gray-500 text-sm">Makes sure every customer receives quality assistance and timely
+                        updates.</p>
+                </div>
+                <div class="team-card text-center">
+                    <div class="w-32 h-32 mx-auto mb-4 rounded-full overflow-hidden border-4 border-primary/20">
+                        <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="David Chen"
+                            class="w-full h-full object-cover">
+                    </div>
+                    <h4 class="text-xl font-bold text-primaryDark">David Chen</h4>
+                    <p class="text-primary text-sm font-medium mb-2">Quality Control Director</p>
+                    <p class="text-gray-500 text-sm">Ensures every garment meets our premium standards before delivery.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- OUR JOURNEY TIMELINE -->
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-3xl lg:text-4xl font-poppins font-bold text-primaryDark mb-3">Our Journey</h2>
+                <p class="text-gray-600">From a small dream to a trusted laundry service</p>
+            </div>
+
+            <div class="max-w-3xl mx-auto space-y-6" data-aos="fade-up">
+                <div class="timeline-item">
+                    <div class="flex gap-4">
+                        <div
+                            class="flex-shrink-0 w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white font-bold">
+                            2020</div>
+                        <div class="bg-white rounded-xl p-5 shadow-soft flex-1">
+                            <h4 class="font-bold text-primaryDark">Founded</h4>
+                            <p class="text-gray-600 text-sm">LaundryFresh started with a small team passionate about
+                                delivering quality laundry services. Just two delivery drivers and a dream.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="flex gap-4">
+                        <div
+                            class="flex-shrink-0 w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white font-bold">
+                            2021</div>
+                        <div class="bg-white rounded-xl p-5 shadow-soft flex-1">
+                            <h4 class="font-bold text-primaryDark">Expansion</h4>
+                            <p class="text-gray-600 text-sm">Opened our second facility and introduced free pickup &
+                                delivery service for convenience. Reached 1,000 happy customers.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="flex gap-4">
+                        <div
+                            class="flex-shrink-0 w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white font-bold">
+                            2022</div>
+                        <div class="bg-white rounded-xl p-5 shadow-soft flex-1">
+                            <h4 class="font-bold text-primaryDark">Premium Services</h4>
+                            <p class="text-gray-600 text-sm">Launched our Premium plan including express delivery,
+                                ironing, and advanced stain treatment. Eco-friendly line introduced.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="flex gap-4">
+                        <div
+                            class="flex-shrink-0 w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white font-bold">
+                            2024</div>
+                        <div class="bg-white rounded-xl p-5 shadow-soft flex-1">
+                            <h4 class="font-bold text-primaryDark">Trusted by Thousands</h4>
+                            <p class="text-gray-600 text-sm">LaundryFresh became one of the most trusted laundry
+                                services with thousands of happy customers and 5-star ratings.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="flex gap-4">
+                        <div
+                            class="flex-shrink-0 w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white font-bold">
+                            2025</div>
+                        <div class="bg-white rounded-xl p-5 shadow-soft flex-1">
+                            <h4 class="font-bold text-primaryDark">The Future</h4>
+                            <p class="text-gray-600 text-sm">Expanding to new neighborhoods, launching our mobile app,
+                                and continuing our eco-friendly mission.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CERTIFICATES & TRUST BADGES -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-3xl lg:text-4xl font-poppins font-bold text-primaryDark mb-3">Certificates & Trust
+                    Badges</h2>
+                <p class="text-gray-600">We maintain the highest professional standards to ensure your clothes are
+                    handled with expert care.</p>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 max-w-4xl mx-auto" data-aos="fade-up">
+                <div class="badge-card text-center">
+                    <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <i class="bi bi-patch-check-fill text-3xl text-primary"></i>
+                    </div>
+                    <h5 class="font-semibold text-primaryDark">Certified Laundry Care</h5>
+                    <p class="text-xs text-gray-500">Industry certified</p>
+                </div>
+                <div class="badge-card text-center">
+                    <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <i class="bi bi-shield-check text-3xl text-primary"></i>
+                    </div>
+                    <h5 class="font-semibold text-primaryDark">Hygiene & Safety</h5>
+                    <p class="text-xs text-gray-500">Approved standards</p>
+                </div>
+                <div class="badge-card text-center">
+                    <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <i class="bi bi-people-fill text-3xl text-primary"></i>
+                    </div>
+                    <h5 class="font-semibold text-primaryDark">Trained Professionals</h5>
+                    <p class="text-xs text-gray-500">Expert staff</p>
+                </div>
+                <div class="badge-card text-center">
+                    <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <i class="bi bi-stars text-3xl text-primary"></i>
+                    </div>
+                    <h5 class="font-semibold text-primaryDark">Trusted by Thousands</h5>
+                    <p class="text-xs text-gray-500">5-star rated</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS SECTION -->
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-3xl lg:text-4xl font-poppins font-bold text-primaryDark mb-3">What Our Customers Say
+                </h2>
+                <p class="text-gray-600">Don't just take our word for it — hear from our happy customers</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6" data-aos="fade-up">
+                <div class="testimonial-card-about bg-white rounded-2xl p-6 shadow-soft">
+                    <div class="flex items-center gap-3 mb-4">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg"
+                            class="w-12 h-12 rounded-full object-cover">
+                        <div>
+                            <h6 class="font-bold text-primaryDark">Sarah O.</h6>
+                            <div class="text-yellow-400 text-sm"><i class="bi bi-star-fill"></i><i
+                                    class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i
+                                    class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 text-sm">"LaundryFresh has been a life-saver! My clothes are spotless every
+                        time and the pickup is super fast. Love their eco-friendly options!"</p>
+                </div>
+                <div class="testimonial-card-about bg-white rounded-2xl p-6 shadow-soft">
+                    <div class="flex items-center gap-3 mb-4">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg"
+                            class="w-12 h-12 rounded-full object-cover">
+                        <div>
+                            <h6 class="font-bold text-primaryDark">Daniel K.</h6>
+                            <div class="text-yellow-400 text-sm"><i class="bi bi-star-fill"></i><i
+                                    class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i
+                                    class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 text-sm">"Affordable and reliable. I no longer stress about laundry during
+                        busy work weeks. The subscription plan is perfect for my schedule."</p>
+                </div>
+                <div class="testimonial-card-about bg-white rounded-2xl p-6 shadow-soft">
+                    <div class="flex items-center gap-3 mb-4">
+                        <img src="https://randomuser.me/api/portraits/women/68.jpg"
+                            class="w-12 h-12 rounded-full object-cover">
+                        <div>
+                            <h6 class="font-bold text-primaryDark">Joy U.</h6>
+                            <div class="text-yellow-400 text-sm"><i class="bi bi-star-fill"></i><i
+                                    class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i
+                                    class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 text-sm">"Their ironing and folding service is perfect. Clothes always look
+                        brand new. And the lavender scent is amazing! 10/10 service!"</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT INFORMATION SECTION -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-3xl lg:text-4xl font-poppins font-bold text-primaryDark mb-3">Get In Touch</h2>
+                <p class="text-gray-600">We're here to help and answer any questions you might have</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" data-aos="fade-up">
+                <div class="contact-card text-center">
+                    <div class="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <i class="bi bi-telephone-fill text-2xl text-primary"></i>
+                    </div>
+                    <h5 class="font-bold text-primaryDark">Phone</h5>
+                    <p class="text-gray-500 text-sm">[PHONE] +1 (555) 123-4567</p>
+                </div>
+                <div class="contact-card text-center">
+                    <div class="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <i class="bi bi-whatsapp text-2xl text-primary"></i>
+                    </div>
+                    <h5 class="font-bold text-primaryDark">WhatsApp</h5>
+                    <p class="text-gray-500 text-sm">+1 (555) 987-6543</p>
+                    <a href="https://wa.me/15559876543" class="text-primary text-sm font-medium hover:underline">Chat
+                        Now →</a>
+                </div>
+                <div class="contact-card text-center">
+                    <div class="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <i class="bi bi-envelope-fill text-2xl text-primary"></i>
+                    </div>
+                    <h5 class="font-bold text-primaryDark">Email</h5>
+                    <p class="text-gray-500 text-sm">[EMAIL] hello@laundryfresh.com</p>
+                </div>
+                <div class="contact-card text-center">
+                    <div class="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <i class="bi bi-geo-alt-fill text-2xl text-primary"></i>
+                    </div>
+                    <h5 class="font-bold text-primaryDark">Address</h5>
+                    <p class="text-gray-500 text-sm">[ADDRESS] 123 Clean Avenue, Suite 200</p>
+                </div>
+            </div>
+
+            <div class="mt-12 text-center" data-aos="fade-up">
+                <div class="inline-flex items-center gap-2 bg-primaryLight rounded-full px-6 py-3">
+                    <i class="bi bi-clock text-primary"></i>
+                    <span class="text-primaryDark font-medium">Opening Hours: Mon-Sat 8:00 AM - 8:00 PM | Sunday:
+                        Closed</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA SECTION -->
+    <section class="py-16 bg-primaryDark">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl font-poppins font-bold text-white mb-4">Ready to Experience the LaundryFresh Difference?
+            </h2>
+            <p class="text-primaryLight mb-6 max-w-2xl mx-auto">Join thousands of satisfied customers who trust us with
+                their garments.</p>
+            <a href="order.html"
+                class="inline-flex bg-primary hover:bg-primary/90 text-white px-8 py-3 rounded-full font-semibold transition-smooth items-center gap-2">
+                <i class="bi bi-calendar-check"></i> Schedule Your First Pickup
+                <i class="bi bi-arrow-right"></i>
+            </a>
+            <p class="text-primaryLight/60 text-sm mt-4">20% off your first order with code: LAUNDRY20</p>
+        </div>
+    </section>
+
+<!-- FOOTER -->
+<footer class="bg-primaryDark text-gray-300 pt-12 pb-6">
+    <div class="container mx-auto px-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <!-- Logo & Company Info -->
+            <div>
+                <div class="flex items-center gap-2 mb-3">
+                    <img src="footerlogo.png" alt="LaundryFresh Logo" class="h-12 w-auto">
+                </div>
+                <p class="text-sm leading-relaxed">Premium care for your wardrobe. Eco-friendly, same-day service, free pickup & delivery.</p>
+                <div class="mt-4 space-y-2 text-sm">
+                    <p class="flex items-center gap-2"><i class="bi bi-telephone-fill text-primary w-5"></i> [PHONE] +1 (555) 123-4567</p>
+                    <p class="flex items-center gap-2"><i class="bi bi-envelope-fill text-primary w-5"></i> [EMAIL] hello@laundryfresh.com</p>
+                    <p class="flex items-center gap-2"><i class="bi bi-geo-alt-fill text-primary w-5"></i> [ADDRESS] 123 Clean Avenue, Suite 200</p>
+                </div>
+            </div>
+            
+            <!-- Quick Links -->
+            <div>
+                <h6 class="text-white font-semibold text-lg mb-4">Quick Links</h6>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="index.html" class="hover:text-white transition flex items-center gap-2"><i class="bi bi-chevron-right text-primary text-xs"></i> Home</a></li>
+                    <li><a href="order.html" class="hover:text-white transition flex items-center gap-2"><i class="bi bi-chevron-right text-primary text-xs"></i> Order Online</a></li>
+                    <li><a href="pricing.html" class="hover:text-white transition flex items-center gap-2"><i class="bi bi-chevron-right text-primary text-xs"></i> Pricing</a></li>
+                    <li><a href="about.html" class="hover:text-white transition flex items-center gap-2"><i class="bi bi-chevron-right text-primary text-xs"></i> About Us</a></li>
+                    <li><a href="pickup-delivery.html" class="hover:text-white transition flex items-center gap-2"><i class="bi bi-chevron-right text-primary text-xs"></i> Pickup & Delivery</a></li>
+                </ul>
+            </div>
+            
+            <!-- Services -->
+            <div>
+                <h6 class="text-white font-semibold text-lg mb-4">Our Services</h6>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="#" class="hover:text-white transition flex items-center gap-2"><i class="bi bi-chevron-right text-primary text-xs"></i> Wash & Fold</a></li>
+                    <li><a href="#" class="hover:text-white transition flex items-center gap-2"><i class="bi bi-chevron-right text-primary text-xs"></i> Dry Cleaning</a></li>
+                    <li><a href="#" class="hover:text-white transition flex items-center gap-2"><i class="bi bi-chevron-right text-primary text-xs"></i> Ironing & Pressing</a></li>
+                    <li><a href="#" class="hover:text-white transition flex items-center gap-2"><i class="bi bi-chevron-right text-primary text-xs"></i> Commercial Laundry</a></li>
+                    <li><a href="#" class="hover:text-white transition flex items-center gap-2"><i class="bi bi-chevron-right text-primary text-xs"></i> Wedding Dress Preservation</a></li>
+                </ul>
+            </div>
+            
+            <!-- Service Areas & Social -->
+            <div>
+                <h6 class="text-white font-semibold text-lg mb-4">Service Areas</h6>
+                <p class="text-sm leading-relaxed">[NEIGHBORHOODS] Downtown, Uptown, Westside, Eastside, Midtown, Riverside, Oakwood, Brookline</p>
+                <div class="flex gap-3 mt-4">
+                    <a href="#" class="bg-white/10 w-9 h-9 rounded-full flex items-center justify-center hover:bg-primary transition-all hover:scale-110">
+                        <i class="bi bi-facebook text-sm"></i>
+                    </a>
+                    <a href="#" class="bg-white/10 w-9 h-9 rounded-full flex items-center justify-center hover:bg-primary transition-all hover:scale-110">
+                        <i class="bi bi-instagram text-sm"></i>
+                    </a>
+                    <a href="#" class="bg-white/10 w-9 h-9 rounded-full flex items-center justify-center hover:bg-primary transition-all hover:scale-110">
+                        <i class="bi bi-twitter-x text-sm"></i>
+                    </a>
+                    <a href="#" class="bg-white/10 w-9 h-9 rounded-full flex items-center justify-center hover:bg-primary transition-all hover:scale-110">
+                        <i class="bi bi-linkedin text-sm"></i>
+                    </a>
+                </div>
+                <div class="mt-4 pt-4 border-t border-gray-700">
+                    <p class="text-xs text-gray-400 flex items-center gap-1"><i class="bi bi-star-fill text-yellow-500 text-xs"></i> 10th Wash Free - Join Loyalty Program</p>
+                </div>
+            </div>
+        </div>
+        
+        <hr class="my-6 border-gray-700">
+        
+        <div class="flex flex-col md:flex-row justify-between items-center gap-3 text-center text-sm text-gray-400">
+            <p>&copy; 2025 LaundryFresh — Clean, fresh, smells-like-lavender vibes. All rights reserved.</p>
+            <div class="flex gap-4">
+                <a href="terms.html" class="hover:text-white transition">Terms</a>
+                <a href="privacy.html" class="hover:text-white transition">Privacy</a>
+                <a href="#" class="hover:text-white transition">Cookie Policy</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+    <!-- Mobile Order Button -->
+    <a href="order.html"
+        class="fixed bottom-5 left-5 right-5 md:hidden bg-primary text-white text-center py-3 rounded-full font-semibold shadow-lg z-40"><i
+            class="bi bi-cart-fill mr-2"></i> Order Now</a>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/15551234567?text=Hello!%20I%20want%20to%20book%20a%20laundry%20service." target="_blank"
+        class="fixed bottom-5 right-5 bg-[#25d366] text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-smooth z-40"><i
+            class="bi bi-whatsapp text-2xl"></i></a>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ once: true, offset: 100, duration: 800 });
+
+        // Mobile menu toggle
+        const mobileBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        if (mobileBtn && mobileMenu) {
+            mobileBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Online | LaundryFresh - Schedule Your Laundry Pickup</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <!-- AOS Animations -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Poppins:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind Config Override -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#4a9eff',
+                        primaryDark: '#0f2b3d',
+                        primaryLight: '#e8f4ff',
+                    },
+                    fontFamily: {
+                        poppins: ['Poppins', 'sans-serif'],
+                        inter: ['Inter', 'sans-serif'],
+                    },
+                    borderRadius: {
+                        'xl': '1rem',
+                        '2xl': '1.5rem',
+                    },
+                    boxShadow: {
+                        'premium': '0 20px 35px -10px rgba(0, 0, 0, 0.08)',
+                        'soft': '0 2px 8px rgba(0, 0, 0, 0.04)',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="font-inter text-gray-700 bg-gray-50">
+
+    <!-- NAVBAR -->
+    <nav class="sticky top-0 bg-white z-40 shadow-soft py-3">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between flex-wrap">
+                <!-- Logo -->
+                <a href="index.html" class="flex items-center gap-2">
+                    <img src="navlogo.png" alt="LaundryFresh Logo" class="h-12 w-auto">
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <div class="hidden lg:flex items-center gap-1">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="order.html" class="nav-link">Order</a>
+                    <a href="pricing.html" class="nav-link">Pricing</a>
+                    <a href="about.html" class="nav-link">About</a>
+                    <a href="pickup-delivery.html" class="nav-link">Pickup</a>
+                    <a href="terms.html" class="nav-link">Terms</a>
+                    <a href="privacy.html" class="nav-link">Privacy</a>
+                    <a href="order.html"
+                        class="bg-primary text-white px-5 py-2 rounded-full hover:bg-primary/90 transition-smooth ml-2">
+                        <i class="bi bi-calendar-check me-1"></i> Schedule
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" class="lg:hidden text-2xl text-primaryDark p-2">
+                    <i class="bi bi-list"></i>
+                </button>
+            </div>
+
+            <!-- Mobile Navigation Menu -->
+            <div id="mobileMenu" class="hidden lg:hidden mt-4 pb-4 flex flex-col gap-2">
+                <a href="index.html" class="nav-link-mobile">Home</a>
+                <a href="order.html" class="nav-link-mobile">Order Online</a>
+                <a href="pricing.html" class="nav-link-mobile">Pricing</a>
+                <a href="about.html" class="nav-link-mobile">About</a>
+                <a href="pickup-delivery.html" class="nav-link-mobile">Pickup & Delivery</a>
+                <a href="terms.html" class="nav-link-mobile">Terms</a>
+                <a href="privacy.html" class="nav-link-mobile">Privacy</a>
+                <a href="order.html"
+                    class="bg-primary text-white text-center px-5 py-2 rounded-full hover:bg-primary/90 transition-smooth mt-2">
+                    <i class="bi bi-calendar-check me-1"></i> Schedule Pickup
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- PAGE HEADER -->
+    <section class="bg-gradient-to-r from-primaryLight to-white py-16">
+        <div class="container mx-auto px-4 text-center" data-aos="fade-up">
+            <h1 class="text-4xl lg:text-5xl font-poppins font-bold text-primaryDark mb-4">Schedule Your Laundry Pickup
+            </h1>
+            <p class="text-lg text-gray-600 max-w-2xl mx-auto">Fast, easy, and convenient — book your laundry service in
+                minutes</p>
+            <div class="flex flex-wrap justify-center gap-3 mt-6">
+                <span class="bg-white shadow-soft rounded-full px-4 py-2 text-sm font-medium text-primaryDark"><i
+                        class="bi bi-truck text-primary mr-1"></i> Free Pickup</span>
+                <span class="bg-white shadow-soft rounded-full px-4 py-2 text-sm font-medium text-primaryDark"><i
+                        class="bi bi-clock-history text-primary mr-1"></i> Same-Day Available</span>
+                <span class="bg-white shadow-soft rounded-full px-4 py-2 text-sm font-medium text-primaryDark"><i
+                        class="bi bi-star-fill text-yellow-500 mr-1"></i> 20% Off First Order</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN ORDER SECTION -->
+    <div class="container mx-auto px-4 py-12">
+        <div class="flex flex-col lg:flex-row gap-8">
+            <!-- ORDER FORM COLUMN -->
+            <div class="lg:w-2/3" data-aos="fade-right">
+                <div class="bg-white rounded-2xl shadow-premium p-6 md:p-8">
+                    <h3 class="text-2xl font-poppins font-bold text-primaryDark mb-6 flex items-center gap-2">
+                        <i class="bi bi-file-text-fill text-primary text-2xl"></i> Order Details
+                    </h3>
+
+                    <form id="orderForm" class="space-y-6">
+                        <!-- Personal Information -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-1">
+                                    <i class="bi bi-person-fill text-primary mr-1"></i> Full Name *
+                                </label>
+                                <input type="text" id="fullName"
+                                    class="form-input w-full border border-gray-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary focus:border-transparent transition-smooth"
+                                    placeholder="John Doe" required>
+                                <div class="error-message hidden text-red-500 text-xs mt-1">Please enter your full name
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-1">
+                                    <i class="bi bi-telephone-fill text-primary mr-1"></i> Phone Number *
+                                </label>
+                                <input type="tel" id="phone"
+                                    class="form-input w-full border border-gray-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary focus:border-transparent transition-smooth"
+                                    placeholder="+1 234 567 8900" required>
+                                <div class="error-message hidden text-red-500 text-xs mt-1">Please enter a valid phone
+                                    number</div>
+                            </div>
+                            <div class="md:col-span-2">
+                                <label class="block text-sm font-semibold text-gray-700 mb-1">
+                                    <i class="bi bi-envelope-fill text-primary mr-1"></i> Email Address *
+                                </label>
+                                <input type="email" id="email"
+                                    class="form-input w-full border border-gray-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary focus:border-transparent transition-smooth"
+                                    placeholder="hello@example.com" required>
+                                <div class="error-message hidden text-red-500 text-xs mt-1">Please enter a valid email
+                                    address</div>
+                            </div>
+                            <div class="md:col-span-2">
+                                <label class="block text-sm font-semibold text-gray-700 mb-1">
+                                    <i class="bi bi-geo-alt-fill text-primary mr-1"></i> Pickup Address *
+                                </label>
+                                <input type="text" id="address"
+                                    class="form-input w-full border border-gray-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary focus:border-transparent transition-smooth"
+                                    placeholder="Street address, city, ZIP" required>
+                                <div class="error-message hidden text-red-500 text-xs mt-1">Please enter your pickup
+                                    address</div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-1">
+                                    <i class="bi bi-building text-primary mr-1"></i> Apartment/Suite (Optional)
+                                </label>
+                                <input type="text" id="apartment"
+                                    class="form-input w-full border border-gray-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary focus:border-transparent transition-smooth"
+                                    placeholder="Apt #, Suite, etc.">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-1">
+                                    <i class="bi bi-mailbox text-primary mr-1"></i> ZIP Code *
+                                </label>
+                                <input type="text" id="zipcode"
+                                    class="form-input w-full border border-gray-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary focus:border-transparent transition-smooth"
+                                    placeholder="10001" required>
+                                <div class="error-message hidden text-red-500 text-xs mt-1">Please enter your ZIP code
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Service Selection -->
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-1">
+                                <i class="bi bi-grid-3x3-gap-fill text-primary mr-1"></i> Select Service *
+                            </label>
+                            <select id="serviceType"
+                                class="form-select w-full border border-gray-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary focus:border-transparent transition-smooth"
+                                required>
+                                <option value="" disabled selected>Choose a service</option>
+                                <option value="wash-fold">Wash & Fold (per pound)</option>
+                                <option value="dry-cleaning">Dry Cleaning</option>
+                                <option value="ironing">Ironing & Pressing</option>
+                                <option value="pickup-delivery">Pickup & Delivery Only</option>
+                                <option value="commercial">Commercial Laundry</option>
+                                <option value="alterations">Alterations & Repairs</option>
+                                <option value="bedding">Bedding & Comforter Cleaning</option>
+                                <option value="wedding">Wedding Dress Preservation</option>
+                            </select>
+                            <div class="error-message hidden text-red-500 text-xs mt-1">Please select a service</div>
+                        </div>
+
+                        <!-- Weight Estimation Section -->
+                        <div id="weightSection" class="bg-primaryLight/30 rounded-xl p-5 hidden">
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">
+                                <i class="bi bi-scale text-primary mr-1"></i> Weight Estimation (for Wash & Fold)
+                            </label>
+                            <div class="flex flex-col sm:flex-row gap-3">
+                                <div class="flex-1">
+                                    <input type="number" id="weightLbs"
+                                        class="form-input w-full border border-gray-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary"
+                                        placeholder="Weight in pounds" step="0.5" min="0">
+                                </div>
+                                <button type="button" id="estimateBtn"
+                                    class="bg-primary/10 text-primary px-5 py-3 rounded-xl font-medium hover:bg-primary/20 transition-smooth">
+                                    <i class="bi bi-calculator-fill mr-1"></i> Estimate Price
+                                </button>
+                                <div class="bg-white rounded-xl px-5 py-3 flex items-center gap-2 min-w-[120px]">
+                                    <span class="text-gray-500 text-sm">Estimated:</span>
+                                    <span id="estimatedAmount" class="font-bold text-primary text-xl">$0.00</span>
+                                </div>
+                            </div>
+                            <p class="text-xs text-gray-500 mt-2"><i class="bi bi-info-circle-fill"></i> Standard rate:
+                                $1.80/lb for Wash & Fold. Free pickup on orders $20+</p>
+                        </div>
+
+                        <!-- Pickup Schedule -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-1">
+                                    <i class="bi bi-calendar-date text-primary mr-1"></i> Pickup Date *
+                                </label>
+                                <input type="date" id="pickupDate"
+                                    class="form-input w-full border border-gray-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary"
+                                    required>
+                                <div class="error-message hidden text-red-500 text-xs mt-1">Please select a pickup date
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-1">
+                                    <i class="bi bi-clock text-primary mr-1"></i> Pickup Time *
+                                </label>
+                                <select id="pickupTime"
+                                    class="form-select w-full border border-gray-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary"
+                                    required>
+                                    <option value="" disabled selected>Select time slot</option>
+                                    <option value="9am-12pm">9:00 AM - 12:00 PM</option>
+                                    <option value="12pm-3pm">12:00 PM - 3:00 PM</option>
+                                    <option value="3pm-6pm">3:00 PM - 6:00 PM</option>
+                                    <option value="6pm-8pm">6:00 PM - 8:00 PM</option>
+                                </select>
+                                <div class="error-message hidden text-red-500 text-xs mt-1">Please select a pickup time
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Special Instructions -->
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-1">
+                                <i class="bi bi-chat-text-fill text-primary mr-1"></i> Special Instructions
+                            </label>
+                            <textarea id="instructions" rows="3"
+                                class="form-input w-full border border-gray-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary"
+                                placeholder="Stain types, fabric care notes, preferred detergent (hypoallergenic, unscented), etc."></textarea>
+                        </div>
+
+                        <!-- Eco-Friendly Options -->
+                        <div class="bg-green-50 rounded-xl p-4 flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <i class="bi bi-flower2 text-green-600 text-xl"></i>
+                                <div>
+                                    <span class="font-semibold text-gray-800">Eco-Friendly Cleaning</span>
+                                    <p class="text-xs text-gray-500">Hypoallergenic, plant-based, biodegradable
+                                        detergents</p>
+                                </div>
+                            </div>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" id="ecoFriendly" class="sr-only peer">
+                                <div
+                                    class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary rounded-full peer peer-checked:after:translate-x-full peer-checked:bg-primary after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all">
+                                </div>
+                            </label>
+                        </div>
+
+                        <!-- Promo Code -->
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-1">
+                                <i class="bi bi-tag-fill text-primary mr-1"></i> Promo Code
+                            </label>
+                            <div class="flex gap-2">
+                                <input type="text" id="promoCode"
+                                    class="form-input flex-1 border border-gray-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary"
+                                    placeholder="LAUNDRY20">
+                                <button type="button" id="applyPromoBtn"
+                                    class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-5 rounded-xl font-medium transition-smooth">Apply</button>
+                            </div>
+                            <div id="promoMessage" class="text-xs mt-1"></div>
+                        </div>
+
+                        <!-- Order Summary -->
+                        <div class="bg-gray-50 rounded-xl p-5">
+                            <h5 class="font-bold text-primaryDark mb-3 flex items-center gap-2">
+                                <i class="bi bi-receipt text-primary"></i> Order Summary
+                            </h5>
+                            <div class="space-y-2 text-sm">
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Subtotal:</span>
+                                    <span id="summarySubtotal" class="font-medium">$0.00</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Pickup & Delivery:</span>
+                                    <span id="summaryDelivery" class="font-medium">Free</span>
+                                </div>
+                                <div id="discountRow" class="flex justify-between text-green-600 hidden">
+                                    <span>Discount (20%):</span>
+                                    <span id="summaryDiscount">-$0.00</span>
+                                </div>
+                                <hr class="border-gray-200">
+                                <div class="flex justify-between font-bold text-base">
+                                    <span>Total:</span>
+                                    <span id="summaryTotal" class="text-primary text-xl">$0.00</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="submit" id="submitBtn"
+                            class="w-full bg-primary hover:bg-primary/90 text-white font-semibold py-4 rounded-xl transition-smooth flex items-center justify-center gap-2">
+                            <i class="bi bi-check2-circle text-xl"></i> Place Order
+                        </button>
+                        <p class="text-center text-gray-400 text-xs mt-3">
+                            <i class="bi bi-shield-check"></i> Your information is secure. We'll confirm your order via
+                            SMS/Email.
+                        </p>
+                    </form>
+                </div>
+            </div>
+
+            <!-- RIGHT COLUMN - INFO SIDEBAR -->
+            <div class="lg:w-1/3 space-y-6" data-aos="fade-left">
+                <!-- Pricing Calculator Card -->
+                <div class="bg-white rounded-2xl shadow-premium p-6">
+                    <h4 class="font-bold text-primaryDark text-lg mb-3 flex items-center gap-2">
+                        <i class="bi bi-calculator-fill text-primary"></i> Pricing Calculator
+                    </h4>
+                    <p class="text-sm text-gray-500 mb-4">Quick estimate for Wash & Fold service</p>
+                    <div class="space-y-3">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Weight (lbs)</label>
+                            <input type="number" id="calcWeight"
+                                class="w-full border border-gray-200 rounded-xl px-4 py-2 focus:ring-2 focus:ring-primary"
+                                placeholder="Enter weight in pounds">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Service Type</label>
+                            <select id="calcService"
+                                class="w-full border border-gray-200 rounded-xl px-4 py-2 focus:ring-2 focus:ring-primary">
+                                <option value="1.8">Wash & Fold ($1.80/lb)</option>
+                                <option value="3.5">Dry Cleaning (starting from $3.50/item)</option>
+                                <option value="2.5">Ironing & Pressing ($2.50/item)</option>
+                            </select>
+                        </div>
+                        <button id="quickCalcBtn"
+                            class="w-full bg-primary/10 text-primary py-2 rounded-xl font-medium hover:bg-primary/20 transition-smooth">
+                            <i class="bi bi-calculator mr-1"></i> Calculate
+                        </button>
+                        <div id="calcResult" class="text-center p-3 bg-gray-50 rounded-xl text-sm text-gray-500">
+                            Enter weight to see estimate
+                        </div>
+                    </div>
+                </div>
+
+                <!-- What's Included -->
+                <div class="bg-white rounded-2xl shadow-premium p-6">
+                    <h4 class="font-bold text-primaryDark text-lg mb-3 flex items-center gap-2">
+                        <i class="bi bi-check-circle-fill text-primary"></i> What's Included
+                    </h4>
+                    <ul class="space-y-2 text-sm">
+                        <li class="flex items-center gap-2"><i class="bi bi-check-lg text-green-500"></i> Free pickup &
+                            delivery on orders $20+</li>
+                        <li class="flex items-center gap-2"><i class="bi bi-check-lg text-green-500"></i> Professional
+                            stain treatment</li>
+                        <li class="flex items-center gap-2"><i class="bi bi-check-lg text-green-500"></i> Neat folding
+                            or hanging</li>
+                        <li class="flex items-center gap-2"><i class="bi bi-check-lg text-green-500"></i> Eco-friendly
+                            detergent option</li>
+                        <li class="flex items-center gap-2"><i class="bi bi-check-lg text-green-500"></i> 24-hour
+                            turnaround available</li>
+                    </ul>
+                </div>
+
+                <!-- Loyalty Points Info -->
+                <div class="bg-gradient-to-r from-amber-50 to-yellow-50 rounded-2xl p-6">
+                    <i class="bi bi-star-fill text-yellow-500 text-3xl mb-2 block"></i>
+                    <h4 class="font-bold text-primaryDark text-lg mb-1">Earn Loyalty Points!</h4>
+                    <p class="text-sm text-gray-600 mb-2">Every order earns points toward free laundry.</p>
+                    <p class="text-sm font-semibold text-primaryDark">Get your <strong class="text-primary">10th wash
+                            FREE!</strong></p>
+                    <p class="text-xs text-gray-500 mt-2">Current members earn double points this month.</p>
+                </div>
+
+                <!-- Same-Day Service Badge -->
+                <div class="bg-white rounded-2xl shadow-premium p-6 text-center">
+                    <i class="bi bi-clock-history text-primary text-4xl mb-2 block"></i>
+                    <h5 class="font-bold text-primaryDark">Same-Day Service Available</h5>
+                    <p class="text-xs text-gray-500 mt-1 mb-3">Order before 10 AM for same-day pickup & next-day
+                        delivery</p>
+                    <span class="inline-block bg-primary/10 text-primary text-xs px-3 py-1 rounded-full"><i
+                            class="bi bi-lightning-fill mr-1"></i> Limited Slots</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ORDER CONFIRMATION MODAL -->
+    <div id="successModal"
+        class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center hidden transition-all">
+        <div class="bg-white rounded-2xl max-w-md w-full mx-4 p-6 text-center" data-aos="zoom-in">
+            <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <i class="bi bi-check2-circle text-green-500 text-3xl"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-primaryDark mb-2">Order Confirmed!</h3>
+            <p class="text-gray-600 mb-4" id="successMessage">Thank you for your order. We'll confirm via SMS/Email.</p>
+            <button onclick="closeSuccessModal()"
+                class="bg-primary hover:bg-primary/90 text-white px-6 py-2 rounded-full transition-smooth">Continue</button>
+        </div>
+    </div>
+
+<!-- FOOTER -->
+<footer class="bg-primaryDark text-gray-300 pt-12 pb-6">
+    <div class="container mx-auto px-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <!-- Logo & Company Info -->
+            <div>
+                <div class="flex items-center gap-2 mb-3">
+                    <img src="footerlogo.png" alt="LaundryFresh Logo" class="h-12 w-auto">
+                </div>
+                <p class="text-sm leading-relaxed">Premium care for your wardrobe. Eco-friendly, same-day service, free pickup & delivery.</p>
+                <div class="mt-4 space-y-2 text-sm">
+                    <p class="flex items-center gap-2"><i class="bi bi-telephone-fill text-primary w-5"></i> [PHONE] +1 (555) 123-4567</p>
+                    <p class="flex items-center gap-2"><i class="bi bi-envelope-fill text-primary w-5"></i> [EMAIL] hello@laundryfresh.com</p>
+                    <p class="flex items-center gap-2"><i class="bi bi-geo-alt-fill text-primary w-5"></i> [ADDRESS] 123 Clean Avenue, Suite 200</p>
+                </div>
+            </div>
+            
+            <!-- Quick Links -->
+            <div>
+                <h6 class="text-white font-semibold text-lg mb-4">Quick Links</h6>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="index.html" class="hover:text-white transition flex items-center gap-2"><i class="bi bi-chevron-right text-primary text-xs"></i> Home</a></li>
+                    <li><a href="order.html" class="hover:text-white transition flex items-center gap-2"><i class="bi bi-chevron-right text-primary text-xs"></i> Order Online</a></li>
+                    <li><a href="pricing.html" class="hover:text-white transition flex items-center gap-2"><i class="bi bi-chevron-right text-primary text-xs"></i> Pricing</a></li>
+                    <li><a href="about.html" class="hover:text-white transition flex items-center gap-2"><i class="bi bi-chevron-right text-primary text-xs"></i> About Us</a></li>
+                    <li><a href="pickup-delivery.html" class="hover:text-white transition flex items-center gap-2"><i class="bi bi-chevron-right text-primary text-xs"></i> Pickup & Delivery</a></li>
+                </ul>
+            </div>
+            
+            <!-- Services -->
+            <div>
+                <h6 class="text-white font-semibold text-lg mb-4">Our Services</h6>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="#" class="hover:text-white transition flex items-center gap-2"><i class="bi bi-chevron-right text-primary text-xs"></i> Wash & Fold</a></li>
+                    <li><a href="#" class="hover:text-white transition flex items-center gap-2"><i class="bi bi-chevron-right text-primary text-xs"></i> Dry Cleaning</a></li>
+                    <li><a href="#" class="hover:text-white transition flex items-center gap-2"><i class="bi bi-chevron-right text-primary text-xs"></i> Ironing & Pressing</a></li>
+                    <li><a href="#" class="hover:text-white transition flex items-center gap-2"><i class="bi bi-chevron-right text-primary text-xs"></i> Commercial Laundry</a></li>
+                    <li><a href="#" class="hover:text-white transition flex items-center gap-2"><i class="bi bi-chevron-right text-primary text-xs"></i> Wedding Dress Preservation</a></li>
+                </ul>
+            </div>
+            
+            <!-- Service Areas & Social -->
+            <div>
+                <h6 class="text-white font-semibold text-lg mb-4">Service Areas</h6>
+                <p class="text-sm leading-relaxed">[NEIGHBORHOODS] Downtown, Uptown, Westside, Eastside, Midtown, Riverside, Oakwood, Brookline</p>
+                <div class="flex gap-3 mt-4">
+                    <a href="#" class="bg-white/10 w-9 h-9 rounded-full flex items-center justify-center hover:bg-primary transition-all hover:scale-110">
+                        <i class="bi bi-facebook text-sm"></i>
+                    </a>
+                    <a href="#" class="bg-white/10 w-9 h-9 rounded-full flex items-center justify-center hover:bg-primary transition-all hover:scale-110">
+                        <i class="bi bi-instagram text-sm"></i>
+                    </a>
+                    <a href="#" class="bg-white/10 w-9 h-9 rounded-full flex items-center justify-center hover:bg-primary transition-all hover:scale-110">
+                        <i class="bi bi-twitter-x text-sm"></i>
+                    </a>
+                    <a href="#" class="bg-white/10 w-9 h-9 rounded-full flex items-center justify-center hover:bg-primary transition-all hover:scale-110">
+                        <i class="bi bi-linkedin text-sm"></i>
+                    </a>
+                </div>
+                <div class="mt-4 pt-4 border-t border-gray-700">
+                    <p class="text-xs text-gray-400 flex items-center gap-1"><i class="bi bi-star-fill text-yellow-500 text-xs"></i> 10th Wash Free - Join Loyalty Program</p>
+                </div>
+            </div>
+        </div>
+        
+        <hr class="my-6 border-gray-700">
+        
+        <div class="flex flex-col md:flex-row justify-between items-center gap-3 text-center text-sm text-gray-400">
+            <p>&copy; 2025 LaundryFresh — Clean, fresh, smells-like-lavender vibes. All rights reserved.</p>
+            <div class="flex gap-4">
+                <a href="terms.html" class="hover:text-white transition">Terms</a>
+                <a href="privacy.html" class="hover:text-white transition">Privacy</a>
+                <a href="#" class="hover:text-white transition">Cookie Policy</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+    <!-- Mobile Order Button -->
+    <a href="order.html"
+        class="fixed bottom-5 left-5 right-5 md:hidden bg-primary text-white text-center py-3 rounded-full font-semibold shadow-lg z-40"><i
+            class="bi bi-cart-fill mr-2"></i> Order Now</a>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/15551234567?text=Hello!%20I%20want%20to%20book%20a%20laundry%20service." target="_blank"
+        class="fixed bottom-5 right-5 bg-[#25d366] text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-smooth z-40"><i
+            class="bi bi-whatsapp text-2xl"></i></a>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ once: true, offset: 100, duration: 800 });
+
+        // Mobile menu toggle
+        const mobileBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        if (mobileBtn && mobileMenu) {
+            mobileBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+        }
+
+        // Price per pound
+        const PRICE_PER_LB = 1.80;
+        let discountApplied = false;
+        let currentSubtotal = 0;
+
+        // Show/hide weight section based on service
+        const serviceSelect = document.getElementById('serviceType');
+        const weightSection = document.getElementById('weightSection');
+
+        serviceSelect.addEventListener('change', function () {
+            if (this.value === 'wash-fold') {
+                weightSection.classList.remove('hidden');
+            } else {
+                weightSection.classList.add('hidden');
+                currentSubtotal = 0;
+                updateOrderSummary();
+            }
+        });
+
+        // Estimate price button
+        document.getElementById('estimateBtn')?.addEventListener('click', function () {
+            const weight = parseFloat(document.getElementById('weightLbs').value);
+            if (weight && weight > 0) {
+                currentSubtotal = weight * PRICE_PER_LB;
+                document.getElementById('estimatedAmount').innerText = `$${currentSubtotal.toFixed(2)}`;
+                updateOrderSummary();
+            } else {
+                document.getElementById('estimatedAmount').innerText = '$0.00';
+                currentSubtotal = 0;
+                updateOrderSummary();
+            }
+        });
+
+        // Weight input listener
+        document.getElementById('weightLbs')?.addEventListener('input', function () {
+            const weight = parseFloat(this.value);
+            if (weight && weight > 0) {
+                currentSubtotal = weight * PRICE_PER_LB;
+                document.getElementById('estimatedAmount').innerText = `$${currentSubtotal.toFixed(2)}`;
+            } else {
+                currentSubtotal = 0;
+                document.getElementById('estimatedAmount').innerText = '$0.00';
+            }
+            updateOrderSummary();
+        });
+
+        // Quick calculator
+        document.getElementById('quickCalcBtn')?.addEventListener('click', function () {
+            const weight = parseFloat(document.getElementById('calcWeight').value);
+            const serviceRate = parseFloat(document.getElementById('calcService').value);
+            const serviceText = document.getElementById('calcService').selectedOptions[0]?.text;
+
+            if (weight && weight > 0) {
+                let total = weight * serviceRate;
+                document.getElementById('calcResult').innerHTML = `<span class="font-bold text-primary">$${total.toFixed(2)}</span> <span class="text-gray-500">for ${weight} lbs - ${serviceText}</span>`;
+            } else {
+                document.getElementById('calcResult').innerHTML = '<span class="text-red-500">Please enter a valid weight</span>';
+            }
+        });
+
+        // Apply promo code
+        document.getElementById('applyPromoBtn')?.addEventListener('click', function () {
+            const promo = document.getElementById('promoCode').value.toUpperCase();
+            const promoMessage = document.getElementById('promoMessage');
+
+            if (promo === 'LAUNDRY20') {
+                discountApplied = true;
+                promoMessage.innerHTML = '<span class="text-green-600"><i class="bi bi-check-circle-fill"></i> Promo code applied! 20% off your order.</span>';
+                updateOrderSummary();
+            } else {
+                discountApplied = false;
+                promoMessage.innerHTML = '<span class="text-red-500"><i class="bi bi-x-circle-fill"></i> Invalid promo code.</span>';
+                updateOrderSummary();
+            }
+        });
+
+        // Update order summary
+        function updateOrderSummary() {
+            let subtotal = currentSubtotal;
+            let delivery = 0;
+            let discount = 0;
+
+            // Delivery fee logic
+            if (subtotal >= 20) {
+                document.getElementById('summaryDelivery').innerHTML = 'Free';
+            } else if (subtotal > 0) {
+                delivery = 4.99;
+                document.getElementById('summaryDelivery').innerHTML = '$4.99';
+            } else {
+                document.getElementById('summaryDelivery').innerHTML = '--';
+            }
+
+            // Apply discount
+            if (discountApplied && document.getElementById('promoCode').value.toUpperCase() === 'LAUNDRY20') {
+                discount = subtotal * 0.2;
+                document.getElementById('discountRow').classList.remove('hidden');
+                document.getElementById('summaryDiscount').innerHTML = `-$${discount.toFixed(2)}`;
+            } else {
+                document.getElementById('discountRow').classList.add('hidden');
+            }
+
+            const total = subtotal + delivery - discount;
+            document.getElementById('summarySubtotal').innerHTML = `$${subtotal.toFixed(2)}`;
+            document.getElementById('summaryTotal').innerHTML = `$${total.toFixed(2)}`;
+        }
+
+        // Form validation and submission
+        const orderForm = document.getElementById('orderForm');
+        const successModal = document.getElementById('successModal');
+
+        function showError(input, message) {
+            const errorDiv = input.nextElementSibling;
+            if (errorDiv && errorDiv.classList.contains('error-message')) {
+                errorDiv.textContent = message;
+                errorDiv.classList.remove('hidden');
+            }
+            input.classList.add('border-red-500');
+        }
+
+        function clearError(input) {
+            const errorDiv = input.nextElementSibling;
+            if (errorDiv && errorDiv.classList.contains('error-message')) {
+                errorDiv.classList.add('hidden');
+            }
+            input.classList.remove('border-red-500');
+        }
+
+        function validateField(input) {
+            if (!input.value.trim()) {
+                showError(input, 'This field is required');
+                return false;
+            }
+            if (input.type === 'email' && !input.value.includes('@')) {
+                showError(input, 'Enter a valid email');
+                return false;
+            }
+            if (input.id === 'phone' && input.value.length < 10) {
+                showError(input, 'Enter a valid phone number');
+                return false;
+            }
+            clearError(input);
+            return true;
+        }
+
+        orderForm?.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const requiredFields = ['fullName', 'phone', 'email', 'address', 'zipcode', 'pickupDate', 'pickupTime'];
+            let isValid = true;
+
+            requiredFields.forEach(fieldId => {
+                const field = document.getElementById(fieldId);
+                if (!validateField(field)) isValid = false;
+            });
+
+            if (!serviceSelect.value) {
+                isValid = false;
+                const serviceError = serviceSelect.nextElementSibling;
+                if (serviceError) serviceError.classList.remove('hidden');
+            }
+
+            if (serviceSelect.value === 'wash-fold') {
+                const weight = parseFloat(document.getElementById('weightLbs').value);
+                if (!weight || weight <= 0) {
+                    isValid = false;
+                    alert('Please enter weight in pounds for Wash & Fold service');
+                }
+            }
+
+            if (isValid) {
+                const orderData = {
+                    name: document.getElementById('fullName').value,
+                    phone: document.getElementById('phone').value,
+                    email: document.getElementById('email').value,
+                    address: document.getElementById('address').value,
+                    service: serviceSelect.selectedOptions[0]?.text,
+                    weight: document.getElementById('weightLbs')?.value || 0,
+                    date: document.getElementById('pickupDate').value,
+                    time: document.getElementById('pickupTime').value,
+                    eco: document.getElementById('ecoFriendly').checked,
+                    total: document.getElementById('summaryTotal').innerText
+                };
+
+                document.getElementById('successMessage').innerHTML = `Thank you ${orderData.name}!<br><br>Service: ${orderData.service}<br>Pickup: ${orderData.date} ${orderData.time}<br>Total: ${orderData.total}<br><br>We'll send confirmation to ${orderData.email}`;
+                successModal.classList.remove('hidden');
+
+                // Reset form
+                orderForm.reset();
+                currentSubtotal = 0;
+                discountApplied = false;
+                updateOrderSummary();
+                document.getElementById('estimatedAmount').innerText = '$0.00';
+                document.getElementById('promoMessage').innerHTML = '';
+                document.getElementById('discountRow').classList.add('hidden');
+                weightSection.classList.add('hidden');
+            }
+        });
+
+        function closeSuccessModal() {
+            successModal.classList.add('hidden');
+        }
+
+        // Set minimum date for pickup
+        const tomorrow = new Date();
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        const dateInput = document.getElementById('pickupDate');
+        if (dateInput) {
+            dateInput.min = tomorrow.toISOString().split('T')[0];
+        }
+
+        // Initialize summary
+        updateOrderSummary();
+    </script>
+</body>
+
+</html>

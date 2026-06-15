@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms of Service | LaundryFresh - Legal Terms & Conditions</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <!-- AOS Animations -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind Config Override -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#4a9eff',
+                        primaryDark: '#0f2b3d',
+                        primaryLight: '#e8f4ff',
+                    },
+                    fontFamily: {
+                        poppins: ['Poppins', 'sans-serif'],
+                        inter: ['Inter', 'sans-serif'],
+                    },
+                    borderRadius: {
+                        'xl': '1rem',
+                        '2xl': '1.5rem',
+                    },
+                    boxShadow: {
+                        'premium': '0 20px 35px -10px rgba(0, 0, 0, 0.08)',
+                        'soft': '0 2px 8px rgba(0, 0, 0, 0.04)',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="font-inter text-gray-700 bg-gray-50">
+
+    <!-- NAVBAR -->
+    <nav class="sticky top-0 bg-white z-40 shadow-soft py-3">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between flex-wrap">
+                <!-- Logo -->
+                <a href="index.html" class="flex items-center gap-2">
+                    <img src="navlogo.png" alt="LaundryFresh Logo" class="h-12 w-auto">
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <div class="hidden lg:flex items-center gap-1">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="order.html" class="nav-link">Order</a>
+                    <a href="pricing.html" class="nav-link">Pricing</a>
+                    <a href="about.html" class="nav-link">About</a>
+                    <a href="pickup-delivery.html" class="nav-link">Pickup</a>
+                    <a href="terms.html" class="nav-link">Terms</a>
+                    <a href="privacy.html" class="nav-link">Privacy</a>
+                    <a href="order.html"
+                        class="bg-primary text-white px-5 py-2 rounded-full hover:bg-primary/90 transition-smooth ml-2">
+                        <i class="bi bi-calendar-check me-1"></i> Schedule
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" class="lg:hidden text-2xl text-primaryDark p-2">
+                    <i class="bi bi-list"></i>
+                </button>
+            </div>
+
+            <!-- Mobile Navigation Menu -->
+            <div id="mobileMenu" class="hidden lg:hidden mt-4 pb-4 flex flex-col gap-2">
+                <a href="index.html" class="nav-link-mobile">Home</a>
+                <a href="order.html" class="nav-link-mobile">Order Online</a>
+                <a href="pricing.html" class="nav-link-mobile">Pricing</a>
+                <a href="about.html" class="nav-link-mobile">About</a>
+                <a href="pickup-delivery.html" class="nav-link-mobile">Pickup & Delivery</a>
+                <a href="terms.html" class="nav-link-mobile">Terms</a>
+                <a href="privacy.html" class="nav-link-mobile">Privacy</a>
+                <a href="order.html"
+                    class="bg-primary text-white text-center px-5 py-2 rounded-full hover:bg-primary/90 transition-smooth mt-2">
+                    <i class="bi bi-calendar-check me-1"></i> Schedule Pickup
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- PAGE HEADER -->
+    <section class="bg-gradient-to-r from-primaryLight to-white py-16">
+        <div class="container mx-auto px-4 text-center" data-aos="fade-up">
+            <h1 class="text-4xl lg:text-5xl font-poppins font-bold text-primaryDark mb-4">Terms of Service</h1>
+            <p class="text-lg text-gray-600 max-w-2xl mx-auto">Last updated: January 1, 2025</p>
+            <div class="flex flex-wrap justify-center gap-3 mt-6">
+                <span class="bg-white shadow-soft rounded-full px-4 py-2 text-sm font-medium text-primaryDark"><i class="bi bi-file-text-fill text-primary mr-1"></i> Legal Agreement</span>
+                <span class="bg-white shadow-soft rounded-full px-4 py-2 text-sm font-medium text-primaryDark"><i class="bi bi-shield-check text-primary mr-1"></i> Your Rights</span>
+                <span class="bg-white shadow-soft rounded-full px-4 py-2 text-sm font-medium text-primaryDark"><i class="bi bi-star-fill text-primary mr-1"></i> Service Guarantee</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- TERMS CONTENT -->
+    <section class="py-16">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto">
+                <!-- Last Updated Badge -->
+                <div class="bg-primaryLight/50 rounded-xl p-4 mb-8 flex items-center gap-3" data-aos="fade-up">
+                    <i class="bi bi-info-circle-fill text-primary text-xl"></i>
+                    <p class="text-sm text-gray-700">Please read these terms carefully before using our services. By using LaundryFresh, you agree to be bound by these terms.</p>
+                </div>
+                
+                <!-- Terms Sections -->
+                <div class="space-y-8" data-aos="fade-up">
+                    <!-- Section 1: Acceptance of Terms -->
+                    <div class="terms-section">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 bg-primary/10 rounded-xl flex items-center justify-center">
+                                <i class="bi bi-check2-circle text-primary text-xl"></i>
+                            </div>
+                            <h2 class="text-2xl font-poppins font-bold text-primaryDark">1. Acceptance of Terms</h2>
+                        </div>
+                        <div class="pl-14">
+                            <p class="text-gray-600 leading-relaxed mb-3">By accessing or using LaundryFresh's website, mobile application, or services, you agree to be bound by these Terms of Service and our Privacy Policy. If you do not agree to these terms, please do not use our services.</p>
+                            <p class="text-gray-600 leading-relaxed">We reserve the right to update or modify these terms at any time without prior notice. Your continued use of the service constitutes acceptance of any changes.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Section 2: Services Provided -->
+                    <div class="terms-section">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 bg-primary/10 rounded-xl flex items-center justify-center">
+                                <i class="bi bi-basket2-fill text-primary text-xl"></i>
+                            </div>
+                            <h2 class="text-2xl font-poppins font-bold text-primaryDark">2. Services Provided</h2>
+                        </div>
+                        <div class="pl-14">
+                            <p class="text-gray-600 leading-relaxed mb-3">LaundryFresh offers professional laundry and dry cleaning services including but not limited to:</p>
+                            <ul class="list-disc pl-5 text-gray-600 space-y-1 mb-3">
+                                <li>Wash & Fold (per pound)</li>
+                                <li>Dry Cleaning services for delicate garments</li>
+                                <li>Ironing & Pressing</li>
+                                <li>Pickup & Delivery services</li>
+                                <li>Commercial Laundry for businesses</li>
+                                <li>Alterations & Repairs</li>
+                                <li>Bedding & Comforter Cleaning</li>
+                                <li>Wedding Dress Preservation</li>
+                            </ul>
+                            <p class="text-gray-600 leading-relaxed">We reserve the right to refuse service to any customer or item at our discretion.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Section 3: Pricing & Payment -->
+                    <div class="terms-section">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 bg-primary/10 rounded-xl flex items-center justify-center">
+                                <i class="bi bi-cash-stack text-primary text-xl"></i>
+                            </div>
+                            <h2 class="text-2xl font-poppins font-bold text-primaryDark">3. Pricing & Payment</h2>
+                        </div>
+                        <div class="pl-14">
+                            <p class="text-gray-600 leading-relaxed mb-3">All prices are quoted in US dollars and are subject to change without notice. We accept major credit cards, debit cards, and digital payment methods.</p>
+                            <p class="text-gray-600 leading-relaxed mb-3">Payment is due at the time of service or upon delivery. For subscription plans, recurring payments will be automatically charged according to the selected billing cycle.</p>
+                            <p class="text-gray-600 leading-relaxed">We offer a price calculator for estimates, but final pricing may vary based on actual weight, special treatments, or additional services requested.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Section 4: Pickup & Delivery -->
+                    <div class="terms-section">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 bg-primary/10 rounded-xl flex items-center justify-center">
+                                <i class="bi bi-truck text-primary text-xl"></i>
+                            </div>
+                            <h2 class="text-2xl font-poppins font-bold text-primaryDark">4. Pickup & Delivery</h2>
+                        </div>
+                        <div class="pl-14">
+                            <p class="text-gray-600 leading-relaxed mb-3">We offer free pickup and delivery for orders over $20. A $4.99 fee applies to orders under $20. Pickup and delivery windows are estimates and may vary due to traffic, weather, or other factors.</p>
+                            <p class="text-gray-600 leading-relaxed mb-3">Customers must ensure someone is available to accept pickup or delivery during the scheduled window. If no one is available, we may leave a notice or reschedule with an additional fee.</p>
+                            <p class="text-gray-600 leading-relaxed">24/7 drop-off locations are available for customer convenience. Use of these locations is at your own risk.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Section 5: Customer Responsibilities -->
+                    <div class="terms-section">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 bg-primary/10 rounded-xl flex items-center justify-center">
+                                <i class="bi bi-person-check-fill text-primary text-xl"></i>
+                            </div>
+                            <h2 class="text-2xl font-poppins font-bold text-primaryDark">5. Customer Responsibilities</h2>
+                        </div>
+                        <div class="pl-14">
+                            <p class="text-gray-600 leading-relaxed mb-3">Customers are responsible for:</p>
+                            <ul class="list-disc pl-5 text-gray-600 space-y-1 mb-3">
+                                <li>Providing accurate contact and address information</li>
+                                <li>Checking pockets for valuable items before pickup</li>
+                                <li>Notifying us of any special care instructions or allergies</li>
+                                <li>Inspecting items upon delivery and reporting issues within 24 hours</li>
+                                <li>Ensuring that items are not excessively soiled or hazardous</li>
+                            </ul>
+                            <p class="text-gray-600 leading-relaxed">LaundryFresh is not responsible for items left in pockets, including money, jewelry, or electronics.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Section 6: Liability & Damage Claims -->
+                    <div class="terms-section">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 bg-primary/10 rounded-xl flex items-center justify-center">
+                                <i class="bi bi-shield-exclamation text-primary text-xl"></i>
+                            </div>
+                            <h2 class="text-2xl font-poppins font-bold text-primaryDark">6. Liability & Damage Claims</h2>
+                        </div>
+                        <div class="pl-14">
+                            <p class="text-gray-600 leading-relaxed mb-3">We take extreme care with your garments. However, in the unlikely event of damage, our liability is limited to the fair market value of the item, not to exceed 10 times the service fee, or $100, whichever is less.</p>
+                            <p class="text-gray-600 leading-relaxed mb-3">Claims must be reported within 24 hours of delivery with photographic evidence. We do not accept liability for:</p>
+                            <ul class="list-disc pl-5 text-gray-600 space-y-1 mb-3">
+                                <li>Pre-existing damage or wear</li>
+                                <li>Items with manufacturer defects</li>
+                                <li>Garments not suitable for dry cleaning</li>
+                                <li>Normal fading or wear over time</li>
+                            </ul>
+                            <p class="text-gray-600 leading-relaxed">Our stain removal guarantee applies to treatable stains but does not guarantee 100% removal of all stains.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Section 7: Subscription & Loyalty Program -->
+                    <div class="terms-section">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 bg-primary/10 rounded-xl flex items-center justify-center">
+                                <i class="bi bi-star-fill text-primary text-xl"></i>
+                            </div>
+                            <h2 class="text-2xl font-poppins font-bold text-primaryDark">7. Subscription & Loyalty Program</h2>
+                        </div>
+                        <div class="pl-14">
+                            <p class="text-gray-600 leading-relaxed mb-3">Subscription plans are billed automatically. You may cancel at any time through your account dashboard or by contacting support. No refunds for partial billing cycles.</p>
+                            <p class="text-gray-600 leading-relaxed mb-3">Loyalty points are earned on paid services and can be redeemed for free services. Points expire after 12 months of inactivity. The "10th wash free" offer applies to standard wash & fold services only.</p>
+                            <p class="text-gray-600 leading-relaxed">Promotional codes are subject to terms and conditions. Only one code may be used per order.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Section 8: Cancellation & Refunds -->
+                    <div class="terms-section">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 bg-primary/10 rounded-xl flex items-center justify-center">
+                                <i class="bi bi-arrow-return-left text-primary text-xl"></i>
+                            </div>
+                            <h2 class="text-2xl font-poppins font-bold text-primaryDark">8. Cancellation & Refunds</h2>
+                        </div>
+                        <div class="pl-14">
+                            <p class="text-gray-600 leading-relaxed mb-3">You may cancel a scheduled pickup up to 2 hours before the scheduled time without charge. Late cancellations or missed pickups may incur a $10 fee.</p>
+                            <p class="text-gray-600 leading-relaxed mb-3">If you are unsatisfied with our service, please contact us within 24 hours of delivery. We will make it right or issue a refund at our discretion.</p>
+                            <p class="text-gray-600 leading-relaxed">Refunds are processed to the original payment method within 5-10 business days.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Section 9: Prohibited Items -->
+                    <div class="terms-section">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 bg-primary/10 rounded-xl flex items-center justify-center">
+                                <i class="bi bi-ban text-primary text-xl"></i>
+                            </div>
+                            <h2 class="text-2xl font-poppins font-bold text-primaryDark">9. Prohibited Items</h2>
+                        </div>
+                        <div class="pl-14">
+                            <p class="text-gray-600 leading-relaxed mb-3">We do not accept the following items:</p>
+                            <ul class="list-disc pl-5 text-gray-600 space-y-1 mb-3">
+                                <li>Hazardous or flammable materials</li>
+                                <li>Items with biological contaminants</li>
+                                <li>Leather, suede, or fur garments</li>
+                                <li>Items with excessive damage or mold</li>
+                                <li>Very large items beyond our capacity (contact us for exceptions)</li>
+                            </ul>
+                            <p class="text-gray-600 leading-relaxed">If prohibited items are submitted, we reserve the right to dispose of them without liability.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Section 10: Privacy & Data Protection -->
+                    <div class="terms-section">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 bg-primary/10 rounded-xl flex items-center justify-center">
+                                <i class="bi bi-lock-fill text-primary text-xl"></i>
+                            </div>
+                            <h2 class="text-2xl font-poppins font-bold text-primaryDark">10. Privacy & Data Protection</h2>
+                        </div>
+                        <div class="pl-14">
+                            <p class="text-gray-600 leading-relaxed mb-3">Your privacy is important to us. We collect and use personal information as described in our Privacy Policy. By using our services, you consent to such collection and use.</p>
+                            <p class="text-gray-600 leading-relaxed">We use industry-standard security measures to protect your data, but no method of transmission over the internet is 100% secure.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Section 11: Governing Law -->
+                    <div class="terms-section">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 bg-primary/10 rounded-xl flex items-center justify-center">
+                                <i class="bi bi-gavel text-primary text-xl"></i>
+                            </div>
+                            <h2 class="text-2xl font-poppins font-bold text-primaryDark">11. Governing Law</h2>
+                        </div>
+                        <div class="pl-14">
+                            <p class="text-gray-600 leading-relaxed">These terms shall be governed by and construed in accordance with the laws of the State of New York, without regard to its conflict of law provisions. Any disputes arising from these terms shall be resolved exclusively in the state or federal courts located in New York County, New York.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Section 12: Contact Information -->
+                    <div class="terms-section">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 bg-primary/10 rounded-xl flex items-center justify-center">
+                                <i class="bi bi-envelope-paper-fill text-primary text-xl"></i>
+                            </div>
+                            <h2 class="text-2xl font-poppins font-bold text-primaryDark">12. Contact Information</h2>
+                        </div>
+                        <div class="pl-14">
+                            <p class="text-gray-600 leading-relaxed mb-3">If you have any questions about these Terms of Service, please contact us at:</p>
+                            <div class="bg-gray-50 rounded-xl p-4">
+                                <p class="text-gray-700"><i class="bi bi-envelope-fill text-primary mr-2"></i> Email: [EMAIL] legal@laundryfresh.com</p>
+                                <p class="text-gray-700 mt-2"><i class="bi bi-telephone-fill text-primary mr-2"></i> Phone: [PHONE] +1 (555) 123-4567</p>
+                                <p class="text-gray-700 mt-2"><i class="bi bi-geo-alt-fill text-primary mr-2"></i> Address: [ADDRESS] 123 Clean Avenue, Suite 200, New York, NY 10001</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Acknowledgment Banner -->
+                <div class="mt-12 bg-primaryLight rounded-xl p-6 text-center" data-aos="fade-up">
+                    <i class="bi bi-hand-thumbs-up-fill text-primary text-3xl mb-3 block"></i>
+                    <p class="text-gray-700">By using LaundryFresh services, you acknowledge that you have read, understood, and agree to be bound by these Terms of Service.</p>
+                    <p class="text-sm text-gray-500 mt-3">Last updated: January 1, 2025</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA SECTION -->
+    <section class="py-16 bg-primaryDark">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl font-poppins font-bold text-white mb-4">Have Questions About Our Terms?</h2>
+            <p class="text-primaryLight mb-6 max-w-2xl mx-auto">Our support team is here to help clarify any questions you may have about our terms and policies.</p>
+            <a href="https://wa.me/15551234567?text=Hello!%20I%20have%20a%20question%20about%20your%20Terms%20of%20Service." target="_blank" class="inline-flex bg-primary hover:bg-primary/90 text-white px-8 py-3 rounded-full font-semibold transition-smooth items-center gap-2">
+                <i class="bi bi-chat-dots-fill"></i> Contact Support
+                <i class="bi bi-arrow-right"></i>
+            </a>
+        </div>
+    </section>
+
+<!-- FOOTER -->
+<footer class="bg-primaryDark text-gray-300 pt-12 pb-6">
+    <div class="container mx-auto px-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <!-- Logo & Company Info -->
+            <div>
+                <div class="flex items-center gap-2 mb-3">
+                    <img src="footerlogo.png" alt="LaundryFresh Logo" class="h-12 w-auto">
+                </div>
+                <p class="text-sm leading-relaxed">Premium care for your wardrobe. Eco-friendly, same-day service, free pickup & delivery.</p>
+                <div class="mt-4 space-y-2 text-sm">
+                    <p class="flex items-center gap-2"><i class="bi bi-telephone-fill text-primary w-5"></i> [PHONE] +1 (555) 123-4567</p>
+                    <p class="flex items-center gap-2"><i class="bi bi-envelope-fill text-primary w-5"></i> [EMAIL] hello@laundryfresh.com</p>
+                    <p class="flex items-center gap-2"><i class="bi bi-geo-alt-fill text-primary w-5"></i> [ADDRESS] 123 Clean Avenue, Suite 200</p>
+                </div>
+            </div>
+            
+            <!-- Quick Links -->
+            <div>
+                <h6 class="text-white font-semibold text-lg mb-4">Quick Links</h6>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="index.html" class="hover:text-white transition flex items-center gap-2"><i class="bi bi-chevron-right text-primary text-xs"></i> Home</a></li>
+                    <li><a href="order.html" class="hover:text-white transition flex items-center gap-2"><i class="bi bi-chevron-right text-primary text-xs"></i> Order Online</a></li>
+                    <li><a href="pricing.html" class="hover:text-white transition flex items-center gap-2"><i class="bi bi-chevron-right text-primary text-xs"></i> Pricing</a></li>
+                    <li><a href="about.html" class="hover:text-white transition flex items-center gap-2"><i class="bi bi-chevron-right text-primary text-xs"></i> About Us</a></li>
+                    <li><a href="pickup-delivery.html" class="hover:text-white transition flex items-center gap-2"><i class="bi bi-chevron-right text-primary text-xs"></i> Pickup & Delivery</a></li>
+                </ul>
+            </div>
+            
+            <!-- Services -->
+            <div>
+                <h6 class="text-white font-semibold text-lg mb-4">Our Services</h6>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="#" class="hover:text-white transition flex items-center gap-2"><i class="bi bi-chevron-right text-primary text-xs"></i> Wash & Fold</a></li>
+                    <li><a href="#" class="hover:text-white transition flex items-center gap-2"><i class="bi bi-chevron-right text-primary text-xs"></i> Dry Cleaning</a></li>
+                    <li><a href="#" class="hover:text-white transition flex items-center gap-2"><i class="bi bi-chevron-right text-primary text-xs"></i> Ironing & Pressing</a></li>
+                    <li><a href="#" class="hover:text-white transition flex items-center gap-2"><i class="bi bi-chevron-right text-primary text-xs"></i> Commercial Laundry</a></li>
+                    <li><a href="#" class="hover:text-white transition flex items-center gap-2"><i class="bi bi-chevron-right text-primary text-xs"></i> Wedding Dress Preservation</a></li>
+                </ul>
+            </div>
+            
+            <!-- Service Areas & Social -->
+            <div>
+                <h6 class="text-white font-semibold text-lg mb-4">Service Areas</h6>
+                <p class="text-sm leading-relaxed">[NEIGHBORHOODS] Downtown, Uptown, Westside, Eastside, Midtown, Riverside, Oakwood, Brookline</p>
+                <div class="flex gap-3 mt-4">
+                    <a href="#" class="bg-white/10 w-9 h-9 rounded-full flex items-center justify-center hover:bg-primary transition-all hover:scale-110">
+                        <i class="bi bi-facebook text-sm"></i>
+                    </a>
+                    <a href="#" class="bg-white/10 w-9 h-9 rounded-full flex items-center justify-center hover:bg-primary transition-all hover:scale-110">
+                        <i class="bi bi-instagram text-sm"></i>
+                    </a>
+                    <a href="#" class="bg-white/10 w-9 h-9 rounded-full flex items-center justify-center hover:bg-primary transition-all hover:scale-110">
+                        <i class="bi bi-twitter-x text-sm"></i>
+                    </a>
+                    <a href="#" class="bg-white/10 w-9 h-9 rounded-full flex items-center justify-center hover:bg-primary transition-all hover:scale-110">
+                        <i class="bi bi-linkedin text-sm"></i>
+                    </a>
+                </div>
+                <div class="mt-4 pt-4 border-t border-gray-700">
+                    <p class="text-xs text-gray-400 flex items-center gap-1"><i class="bi bi-star-fill text-yellow-500 text-xs"></i> 10th Wash Free - Join Loyalty Program</p>
+                </div>
+            </div>
+        </div>
+        
+        <hr class="my-6 border-gray-700">
+        
+        <div class="flex flex-col md:flex-row justify-between items-center gap-3 text-center text-sm text-gray-400">
+            <p>&copy; 2025 LaundryFresh — Clean, fresh, smells-like-lavender vibes. All rights reserved.</p>
+            <div class="flex gap-4">
+                <a href="terms.html" class="hover:text-white transition">Terms</a>
+                <a href="privacy.html" class="hover:text-white transition">Privacy</a>
+                <a href="#" class="hover:text-white transition">Cookie Policy</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+    <!-- Mobile Order Button -->
+    <a href="order.html" class="fixed bottom-5 left-5 right-5 md:hidden bg-primary text-white text-center py-3 rounded-full font-semibold shadow-lg z-40"><i class="bi bi-cart-fill mr-2"></i> Order Now</a>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/15551234567?text=Hello!%20I%20want%20to%20book%20a%20laundry%20service." target="_blank" class="fixed bottom-5 right-5 bg-[#25d366] text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-smooth z-40"><i class="bi bi-whatsapp text-2xl"></i></a>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ once: true, offset: 100, duration: 800 });
+        
+        // Mobile menu toggle
+        const mobileBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        if (mobileBtn && mobileMenu) {
+            mobileBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+        }
+    </script>
+</body>
+
+</html>

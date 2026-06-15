@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pickup & Delivery | LaundryFresh - Schedule Your Laundry Pickup</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <!-- AOS Animations -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind Config Override -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#4a9eff',
+                        primaryDark: '#0f2b3d',
+                        primaryLight: '#e8f4ff',
+                    },
+                    fontFamily: {
+                        poppins: ['Poppins', 'sans-serif'],
+                        inter: ['Inter', 'sans-serif'],
+                    },
+                    borderRadius: {
+                        'xl': '1rem',
+                        '2xl': '1.5rem',
+                    },
+                    boxShadow: {
+                        'premium': '0 20px 35px -10px rgba(0, 0, 0, 0.08)',
+                        'soft': '0 2px 8px rgba(0, 0, 0, 0.04)',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="font-inter text-gray-700 bg-gray-50">
+
+    <!-- NAVBAR -->
+    <nav class="sticky top-0 bg-white z-40 shadow-soft py-3">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between flex-wrap">
+                <!-- Logo -->
+                <a href="index.html" class="flex items-center gap-2">
+                    <img src="navlogo.png" alt="LaundryFresh Logo" class="h-12 w-auto">
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <div class="hidden lg:flex items-center gap-1">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="order.html" class="nav-link">Order</a>
+                    <a href="pricing.html" class="nav-link">Pricing</a>
+                    <a href="about.html" class="nav-link">About</a>
+                    <a href="pickup-delivery.html" class="nav-link">Pickup</a>
+                    <a href="terms.html" class="nav-link">Terms</a>
+                    <a href="privacy.html" class="nav-link">Privacy</a>
+                    <a href="order.html"
+                        class="bg-primary text-white px-5 py-2 rounded-full hover:bg-primary/90 transition-smooth ml-2">
+                        <i class="bi bi-calendar-check me-1"></i> Schedule
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" class="lg:hidden text-2xl text-primaryDark p-2">
+                    <i class="bi bi-list"></i>
+                </button>
+            </div>
+
+            <!-- Mobile Navigation Menu -->
+            <div id="mobileMenu" class="hidden lg:hidden mt-4 pb-4 flex flex-col gap-2">
+                <a href="index.html" class="nav-link-mobile">Home</a>
+                <a href="order.html" class="nav-link-mobile">Order Online</a>
+                <a href="pricing.html" class="nav-link-mobile">Pricing</a>
+                <a href="about.html" class="nav-link-mobile">About</a>
+                <a href="pickup-delivery.html" class="nav-link-mobile">Pickup & Delivery</a>
+                <a href="terms.html" class="nav-link-mobile">Terms</a>
+                <a href="privacy.html" class="nav-link-mobile">Privacy</a>
+                <a href="order.html"
+                    class="bg-primary text-white text-center px-5 py-2 rounded-full hover:bg-primary/90 transition-smooth mt-2">
+                    <i class="bi bi-calendar-check me-1"></i> Schedule Pickup
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- PAGE HEADER -->
+    <section class="bg-gradient-to-r from-primaryLight to-white py-16">
+        <div class="container mx-auto px-4 text-center" data-aos="fade-up">
+            <h1 class="text-4xl lg:text-5xl font-poppins font-bold text-primaryDark mb-4">Pickup & Delivery</h1>
+            <p class="text-lg text-gray-600 max-w-2xl mx-auto">Convenient door-to-door service. Schedule a pickup and we'll handle the rest.</p>
+            <div class="flex flex-wrap justify-center gap-3 mt-6">
+                <span class="bg-white shadow-soft rounded-full px-4 py-2 text-sm font-medium text-primaryDark"><i class="bi bi-truck text-primary mr-1"></i> Free Pickup on $20+</span>
+                <span class="bg-white shadow-soft rounded-full px-4 py-2 text-sm font-medium text-primaryDark"><i class="bi bi-clock-history text-primary mr-1"></i> Same-Day Available</span>
+                <span class="bg-white shadow-soft rounded-full px-4 py-2 text-sm font-medium text-primaryDark"><i class="bi bi-geo-alt-fill text-primary mr-1"></i> 24/7 Drop-off Locations</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- SCHEDULE PICKUP FORM SECTION -->
+    <section class="py-16">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- Left Column - Schedule Form -->
+                <div data-aos="fade-right">
+                    <div class="bg-white rounded-2xl shadow-premium p-6 md:p-8">
+                        <h3 class="text-2xl font-poppins font-bold text-primaryDark mb-2 flex items-center gap-2">
+                            <i class="bi bi-calendar-check text-primary text-2xl"></i> Schedule a Pickup
+                        </h3>
+                        <p class="text-gray-500 text-sm mb-6">Fill out the form below and we'll pick up your laundry at your preferred time.</p>
+                        
+                        <form id="pickupForm" class="space-y-5">
+                            <!-- Name -->
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-1">
+                                    <i class="bi bi-person-fill text-primary mr-1"></i> Full Name *
+                                </label>
+                                <input type="text" id="pickupName" class="form-input w-full border border-gray-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary transition-smooth" placeholder="John Doe" required>
+                                <div class="error-message hidden text-red-500 text-xs mt-1">Please enter your full name</div>
+                            </div>
+                            
+                            <!-- Phone -->
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-1">
+                                    <i class="bi bi-telephone-fill text-primary mr-1"></i> Phone Number *
+                                </label>
+                                <input type="tel" id="pickupPhone" class="form-input w-full border border-gray-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary" placeholder="+1 234 567 8900" required>
+                                <div class="error-message hidden text-red-500 text-xs mt-1">Please enter a valid phone number</div>
+                            </div>
+                            
+                            <!-- Email -->
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-1">
+                                    <i class="bi bi-envelope-fill text-primary mr-1"></i> Email Address *
+                                </label>
+                                <input type="email" id="pickupEmail" class="form-input w-full border border-gray-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary" placeholder="hello@example.com" required>
+                                <div class="error-message hidden text-red-500 text-xs mt-1">Please enter a valid email address</div>
+                            </div>
+                            
+                            <!-- Address -->
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-1">
+                                    <i class="bi bi-geo-alt-fill text-primary mr-1"></i> Pickup Address *
+                                </label>
+                                <input type="text" id="pickupAddress" class="form-input w-full border border-gray-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary" placeholder="Street address, city, ZIP" required>
+                                <div class="error-message hidden text-red-500 text-xs mt-1">Please enter your pickup address</div>
+                            </div>
+                            
+                            <!-- Apartment (Optional) -->
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-1">
+                                    <i class="bi bi-building text-primary mr-1"></i> Apartment/Suite (Optional)
+                                </label>
+                                <input type="text" id="pickupApartment" class="form-input w-full border border-gray-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary" placeholder="Apt #, Suite, etc.">
+                            </div>
+                            
+                            <!-- Pickup Date & Time Row -->
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-1">
+                                        <i class="bi bi-calendar-date text-primary mr-1"></i> Pickup Date *
+                                    </label>
+                                    <input type="date" id="pickupDate" class="form-input w-full border border-gray-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary" required>
+                                    <div class="error-message hidden text-red-500 text-xs mt-1">Please select a pickup date</div>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-1">
+                                        <i class="bi bi-clock text-primary mr-1"></i> Pickup Time *
+                                    </label>
+                                    <select id="pickupTime" class="form-select w-full border border-gray-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary" required>
+                                        <option value="" disabled selected>Select time slot</option>
+                                        <option value="9am-12pm">9:00 AM - 12:00 PM</option>
+                                        <option value="12pm-3pm">12:00 PM - 3:00 PM</option>
+                                        <option value="3pm-6pm">3:00 PM - 6:00 PM</option>
+                                        <option value="6pm-8pm">6:00 PM - 8:00 PM</option>
+                                    </select>
+                                    <div class="error-message hidden text-red-500 text-xs mt-1">Please select a pickup time</div>
+                                </div>
+                            </div>
+                            
+                            <!-- Service Type -->
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-1">
+                                    <i class="bi bi-grid-3x3-gap-fill text-primary mr-1"></i> Service Type *
+                                </label>
+                                <select id="pickupService" class="form-select w-full border border-gray-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary" required>
+                                    <option value="" disabled selected>Choose a service</option>
+                                    <option value="wash-fold">Wash & Fold (per pound)</option>
+                                    <option value="dry-cleaning">Dry Cleaning</option>
+                                    <option value="ironing">Ironing & Pressing</option>
+                                    <option value="commercial">Commercial Laundry</option>
+                                    <option value="alterations">Alterations & Repairs</option>
+                                    <option value="bedding">Bedding & Comforter Cleaning</option>
+                                    <option value="wedding">Wedding Dress Preservation</option>
+                                </select>
+                                <div class="error-message hidden text-red-500 text-xs mt-1">Please select a service</div>
+                            </div>
+                            
+                            <!-- Weight (conditional) -->
+                            <div id="weightField" class="hidden">
+                                <label class="block text-sm font-semibold text-gray-700 mb-1">
+                                    <i class="bi bi-scale text-primary mr-1"></i> Approximate Weight (lbs)
+                                </label>
+                                <input type="number" id="pickupWeight" class="form-input w-full border border-gray-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary" placeholder="Enter estimated weight in pounds" step="0.5">
+                            </div>
+                            
+                            <!-- Special Instructions -->
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-1">
+                                    <i class="bi bi-chat-text-fill text-primary mr-1"></i> Special Instructions
+                                </label>
+                                <textarea id="pickupInstructions" rows="3" class="form-input w-full border border-gray-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary" placeholder="Stain types, fabric care notes, preferred detergent, etc."></textarea>
+                            </div>
+                            
+                            <!-- Submit Button -->
+                            <button type="submit" id="submitPickupBtn" class="w-full bg-primary hover:bg-primary/90 text-white font-semibold py-4 rounded-xl transition-smooth flex items-center justify-center gap-2">
+                                <i class="bi bi-calendar-check text-xl"></i> Schedule Pickup
+                            </button>
+                            <p class="text-center text-gray-400 text-xs mt-3">
+                                <i class="bi bi-shield-check"></i> We'll confirm your pickup via SMS/Email
+                            </p>
+                        </form>
+                    </div>
+                </div>
+                
+                <!-- Right Column - Info & Map -->
+                <div class="space-y-6" data-aos="fade-left">
+                    <!-- Service Area Map -->
+                    <div class="bg-white rounded-2xl shadow-premium overflow-hidden">
+                        <div class="p-5 border-b border-gray-100">
+                            <h4 class="font-bold text-primaryDark flex items-center gap-2">
+                                <i class="bi bi-map text-primary text-xl"></i> Service Area Map
+                            </h4>
+                            <p class="text-sm text-gray-500">We deliver to these neighborhoods</p>
+                        </div>
+                        <div class="h-64 w-full">
+                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.9663095343008!2d-73.985107684584!3d40.74844097932821!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c259a9b3117469%3A0xd134e199a405a163!2sEmpire%20State%20Building!5e0!3m2!1sen!2sus!4v1612345678901!5m2!1sen!2sus" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                        </div>
+                        <div class="p-5 bg-gray-50">
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-white rounded-full px-3 py-1 text-xs text-primaryDark shadow-soft"><i class="bi bi-geo-alt-fill text-primary mr-1"></i> Downtown</span>
+                                <span class="bg-white rounded-full px-3 py-1 text-xs text-primaryDark shadow-soft"><i class="bi bi-geo-alt-fill text-primary mr-1"></i> Uptown</span>
+                                <span class="bg-white rounded-full px-3 py-1 text-xs text-primaryDark shadow-soft"><i class="bi bi-geo-alt-fill text-primary mr-1"></i> Westside</span>
+                                <span class="bg-white rounded-full px-3 py-1 text-xs text-primaryDark shadow-soft"><i class="bi bi-geo-alt-fill text-primary mr-1"></i> Eastside</span>
+                                <span class="bg-white rounded-full px-3 py-1 text-xs text-primaryDark shadow-soft"><i class="bi bi-geo-alt-fill text-primary mr-1"></i> Midtown</span>
+                                <span class="bg-white rounded-full px-3 py-1 text-xs text-primaryDark shadow-soft"><i class="bi bi-geo-alt-fill text-primary mr-1"></i> Riverside</span>
+                                <span class="bg-white rounded-full px-3 py-1 text-xs text-primaryDark shadow-soft"><i class="bi bi-geo-alt-fill text-primary mr-1"></i> Oakwood</span>
+                                <span class="bg-white rounded-full px-3 py-1 text-xs text-primaryDark shadow-soft"><i class="bi bi-geo-alt-fill text-primary mr-1"></i> Brookline</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- ZIP Code Checker -->
+                    <div class="bg-white rounded-2xl shadow-premium p-6">
+                        <h4 class="font-bold text-primaryDark mb-3 flex items-center gap-2">
+                            <i class="bi bi-search text-primary"></i> Check if We Serve Your Area
+                        </h4>
+                        <div class="flex gap-3">
+                            <input type="text" id="zipCheckInput" class="flex-1 border border-gray-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary" placeholder="Enter ZIP code">
+                            <button id="checkZipBtn" class="bg-primary hover:bg-primary/90 text-white px-6 rounded-xl transition-smooth">
+                                <i class="bi bi-check-lg"></i> Check
+                            </button>
+                        </div>
+                        <div id="zipCheckResult" class="mt-3 text-sm"></div>
+                        <p class="text-xs text-gray-400 mt-3"><i class="bi bi-info-circle"></i> We cover most areas within 15 miles of city center.</p>
+                    </div>
+                    
+                    <!-- 24/7 Drop-off Locations -->
+                    <div class="bg-gradient-to-r from-primaryLight to-white rounded-2xl p-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-soft">
+                                <i class="bi bi-geo-alt-fill text-primary text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-primaryDark">24/7 Drop-off Locations</h4>
+                                <p class="text-sm text-gray-600 mt-1">Can't wait for pickup? Drop off your laundry anytime at these locations:</p>
+                                <ul class="mt-3 space-y-2 text-sm">
+                                    <li class="flex items-center gap-2"><i class="bi bi-geo-alt text-primary"></i> <strong>Downtown Hub</strong> - 123 Main Street (Open 24/7)</li>
+                                    <li class="flex items-center gap-2"><i class="bi bi-geo-alt text-primary"></i> <strong>Westside Plaza</strong> - 456 West Avenue (24/7 Locker Access)</li>
+                                    <li class="flex items-center gap-2"><i class="bi bi-geo-alt text-primary"></i> <strong>Eastside Center</strong> - 789 East Boulevard (24/7 Drop Box)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Delivery Schedule Info -->
+                    <div class="bg-white rounded-2xl shadow-premium p-6">
+                        <h4 class="font-bold text-primaryDark mb-3 flex items-center gap-2">
+                            <i class="bi bi-clock-history text-primary"></i> Delivery Schedule
+                        </h4>
+                        <div class="space-y-3 text-sm">
+                            <div class="flex justify-between items-center pb-2 border-b border-gray-100">
+                                <span class="text-gray-600">Standard Service:</span>
+                                <span class="font-semibold text-primaryDark">24-48 hours</span>
+                            </div>
+                            <div class="flex justify-between items-center pb-2 border-b border-gray-100">
+                                <span class="text-gray-600">Express Service:</span>
+                                <span class="font-semibold text-primaryDark">12-24 hours</span>
+                            </div>
+                            <div class="flex justify-between items-center pb-2 border-b border-gray-100">
+                                <span class="text-gray-600">Same-Day Service:</span>
+                                <span class="font-semibold text-primaryDark">Order by 10 AM</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-600">Weekend Delivery:</span>
+                                <span class="font-semibold text-primaryDark">Saturday 9AM-5PM</span>
+                            </div>
+                        </div>
+                        <div class="mt-4 p-3 bg-primaryLight/50 rounded-xl">
+                            <div class="flex items-center gap-2">
+                                <i class="bi bi-lightning-fill text-yellow-500"></i>
+                                <span class="text-sm font-medium text-primaryDark">Same-day available for orders placed before 10 AM!</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW PICKUP & DELIVERY WORKS -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-3xl lg:text-4xl font-poppins font-bold text-primaryDark mb-3">How Pickup & Delivery Works</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Simple, convenient, and hassle-free — from your door to ours and back</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6" data-aos="fade-up">
+                <div class="pickup-step text-center">
+                    <div class="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <i class="bi bi-calendar-check text-3xl text-primary"></i>
+                    </div>
+                    <div class="step-number-badge mx-auto mb-3">1</div>
+                    <h4 class="font-bold text-primaryDark">Schedule</h4>
+                    <p class="text-sm text-gray-500">Book online or via WhatsApp. Choose your preferred date and time.</p>
+                </div>
+                <div class="pickup-step text-center">
+                    <div class="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <i class="bi bi-box-seam text-3xl text-primary"></i>
+                    </div>
+                    <div class="step-number-badge mx-auto mb-3">2</div>
+                    <h4 class="font-bold text-primaryDark">We Pick Up</h4>
+                    <p class="text-sm text-gray-500">Our driver arrives at your doorstep. We'll text you when we're on the way.</p>
+                </div>
+                <div class="pickup-step text-center">
+                    <div class="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <i class="bi bi-droplet text-3xl text-primary"></i>
+                    </div>
+                    <div class="step-number-badge mx-auto mb-3">3</div>
+                    <h4 class="font-bold text-primaryDark">We Clean</h4>
+                    <p class="text-sm text-gray-500">Professional cleaning, stain treatment, and eco-friendly care.</p>
+                </div>
+                <div class="pickup-step text-center">
+                    <div class="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <i class="bi bi-house-door text-3xl text-primary"></i>
+                    </div>
+                    <div class="step-number-badge mx-auto mb-3">4</div>
+                    <h4 class="font-bold text-primaryDark">We Deliver</h4>
+                    <p class="text-sm text-gray-500">Fresh, folded laundry delivered back to your door.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PICKUP FAQ -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-3xl lg:text-4xl font-poppins font-bold text-primaryDark mb-3">Pickup & Delivery FAQs</h2>
+                <p class="text-gray-600">Got questions? We've got answers.</p>
+            </div>
+            
+            <div class="max-w-3xl mx-auto space-y-4" data-aos="fade-up">
+                <div class="faq-item">
+                    <button class="faq-question w-full text-left p-4 font-semibold flex justify-between items-center">
+                        <span><i class="bi bi-truck text-primary mr-2"></i> Is pickup really free?</span>
+                        <i class="bi bi-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer hidden p-4 pt-0 text-gray-600">Yes! Free pickup & delivery on all orders above $20. For orders under $20, a flat fee of $4.99 applies.</div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question w-full text-left p-4 font-semibold flex justify-between items-center">
+                        <span><i class="bi bi-clock text-primary mr-2"></i> What time do you pick up?</span>
+                        <i class="bi bi-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer hidden p-4 pt-0 text-gray-600">We offer pickup windows: 9AM-12PM, 12PM-3PM, 3PM-6PM, and 6PM-8PM. Choose your preferred window when scheduling.</div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question w-full text-left p-4 font-semibold flex justify-between items-center">
+                        <span><i class="bi bi-geo-alt text-primary mr-2"></i> Do you deliver to my area?</span>
+                        <i class="bi bi-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer hidden p-4 pt-0 text-gray-600">We currently serve: Downtown, Uptown, Westside, Eastside, Midtown, Riverside, Oakwood, and Brookline. Use our ZIP code checker above to confirm.</div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question w-full text-left p-4 font-semibold flex justify-between items-center">
+                        <span><i class="bi bi-calendar text-primary mr-2"></i> Can I reschedule my pickup?</span>
+                        <i class="bi bi-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer hidden p-4 pt-0 text-gray-600">Yes! You can reschedule up to 2 hours before your scheduled pickup time. Contact our support team or log into your account.</div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question w-full text-left p-4 font-semibold flex justify-between items-center">
+                        <span><i class="bi bi-box-seam text-primary mr-2"></i> What if I'm not home for pickup?</span>
+                        <i class="bi bi-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer hidden p-4 pt-0 text-gray-600">You can leave your laundry in a secure location with instructions. We'll text you when we arrive. Alternatively, use our 24/7 drop-off locations.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA SECTION -->
+    <section class="py-16 bg-primaryDark">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl font-poppins font-bold text-white mb-4">Ready for Hassle-Free Laundry?</h2>
+            <p class="text-primaryLight mb-6 max-w-2xl mx-auto">Schedule your first pickup today and experience the convenience of door-to-door laundry service.</p>
+            <a href="#pickupForm" class="inline-flex bg-primary hover:bg-primary/90 text-white px-8 py-3 rounded-full font-semibold transition-smooth items-center gap-2">
+                <i class="bi bi-calendar-check"></i> Schedule Pickup Now
+                <i class="bi bi-arrow-right"></i>
+            </a>
+            <p class="text-primaryLight/60 text-sm mt-4">20% off your first order with code: LAUNDRY20</p>
+        </div>
+    </section>
+
+<!-- FOOTER -->
+<footer class="bg-primaryDark text-gray-300 pt-12 pb-6">
+    <div class="container mx-auto px-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <!-- Logo & Company Info -->
+            <div>
+                <div class="flex items-center gap-2 mb-3">
+                    <img src="footerlogo.png" alt="LaundryFresh Logo" class="h-12 w-auto">
+                </div>
+                <p class="text-sm leading-relaxed">Premium care for your wardrobe. Eco-friendly, same-day service, free pickup & delivery.</p>
+                <div class="mt-4 space-y-2 text-sm">
+                    <p class="flex items-center gap-2"><i class="bi bi-telephone-fill text-primary w-5"></i> [PHONE] +1 (555) 123-4567</p>
+                    <p class="flex items-center gap-2"><i class="bi bi-envelope-fill text-primary w-5"></i> [EMAIL] hello@laundryfresh.com</p>
+                    <p class="flex items-center gap-2"><i class="bi bi-geo-alt-fill text-primary w-5"></i> [ADDRESS] 123 Clean Avenue, Suite 200</p>
+                </div>
+            </div>
+            
+            <!-- Quick Links -->
+            <div>
+                <h6 class="text-white font-semibold text-lg mb-4">Quick Links</h6>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="index.html" class="hover:text-white transition flex items-center gap-2"><i class="bi bi-chevron-right text-primary text-xs"></i> Home</a></li>
+                    <li><a href="order.html" class="hover:text-white transition flex items-center gap-2"><i class="bi bi-chevron-right text-primary text-xs"></i> Order Online</a></li>
+                    <li><a href="pricing.html" class="hover:text-white transition flex items-center gap-2"><i class="bi bi-chevron-right text-primary text-xs"></i> Pricing</a></li>
+                    <li><a href="about.html" class="hover:text-white transition flex items-center gap-2"><i class="bi bi-chevron-right text-primary text-xs"></i> About Us</a></li>
+                    <li><a href="pickup-delivery.html" class="hover:text-white transition flex items-center gap-2"><i class="bi bi-chevron-right text-primary text-xs"></i> Pickup & Delivery</a></li>
+                </ul>
+            </div>
+            
+            <!-- Services -->
+            <div>
+                <h6 class="text-white font-semibold text-lg mb-4">Our Services</h6>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="#" class="hover:text-white transition flex items-center gap-2"><i class="bi bi-chevron-right text-primary text-xs"></i> Wash & Fold</a></li>
+                    <li><a href="#" class="hover:text-white transition flex items-center gap-2"><i class="bi bi-chevron-right text-primary text-xs"></i> Dry Cleaning</a></li>
+                    <li><a href="#" class="hover:text-white transition flex items-center gap-2"><i class="bi bi-chevron-right text-primary text-xs"></i> Ironing & Pressing</a></li>
+                    <li><a href="#" class="hover:text-white transition flex items-center gap-2"><i class="bi bi-chevron-right text-primary text-xs"></i> Commercial Laundry</a></li>
+                    <li><a href="#" class="hover:text-white transition flex items-center gap-2"><i class="bi bi-chevron-right text-primary text-xs"></i> Wedding Dress Preservation</a></li>
+                </ul>
+            </div>
+            
+            <!-- Service Areas & Social -->
+            <div>
+                <h6 class="text-white font-semibold text-lg mb-4">Service Areas</h6>
+                <p class="text-sm leading-relaxed">[NEIGHBORHOODS] Downtown, Uptown, Westside, Eastside, Midtown, Riverside, Oakwood, Brookline</p>
+                <div class="flex gap-3 mt-4">
+                    <a href="#" class="bg-white/10 w-9 h-9 rounded-full flex items-center justify-center hover:bg-primary transition-all hover:scale-110">
+                        <i class="bi bi-facebook text-sm"></i>
+                    </a>
+                    <a href="#" class="bg-white/10 w-9 h-9 rounded-full flex items-center justify-center hover:bg-primary transition-all hover:scale-110">
+                        <i class="bi bi-instagram text-sm"></i>
+                    </a>
+                    <a href="#" class="bg-white/10 w-9 h-9 rounded-full flex items-center justify-center hover:bg-primary transition-all hover:scale-110">
+                        <i class="bi bi-twitter-x text-sm"></i>
+                    </a>
+                    <a href="#" class="bg-white/10 w-9 h-9 rounded-full flex items-center justify-center hover:bg-primary transition-all hover:scale-110">
+                        <i class="bi bi-linkedin text-sm"></i>
+                    </a>
+                </div>
+                <div class="mt-4 pt-4 border-t border-gray-700">
+                    <p class="text-xs text-gray-400 flex items-center gap-1"><i class="bi bi-star-fill text-yellow-500 text-xs"></i> 10th Wash Free - Join Loyalty Program</p>
+                </div>
+            </div>
+        </div>
+        
+        <hr class="my-6 border-gray-700">
+        
+        <div class="flex flex-col md:flex-row justify-between items-center gap-3 text-center text-sm text-gray-400">
+            <p>&copy; 2025 LaundryFresh — Clean, fresh, smells-like-lavender vibes. All rights reserved.</p>
+            <div class="flex gap-4">
+                <a href="terms.html" class="hover:text-white transition">Terms</a>
+                <a href="privacy.html" class="hover:text-white transition">Privacy</a>
+                <a href="#" class="hover:text-white transition">Cookie Policy</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+    <!-- Mobile Order Button -->
+    <a href="order.html" class="fixed bottom-5 left-5 right-5 md:hidden bg-primary text-white text-center py-3 rounded-full font-semibold shadow-lg z-40"><i class="bi bi-cart-fill mr-2"></i> Order Now</a>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/15551234567?text=Hello!%20I%20want%20to%20book%20a%20laundry%20service." target="_blank" class="fixed bottom-5 right-5 bg-[#25d366] text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-smooth z-40"><i class="bi bi-whatsapp text-2xl"></i></a>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ once: true, offset: 100, duration: 800 });
+        
+        // Mobile menu toggle
+        const mobileBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        if (mobileBtn && mobileMenu) {
+            mobileBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+        }
+        
+        // Show/hide weight field based on service
+        const serviceSelect = document.getElementById('pickupService');
+        const weightField = document.getElementById('weightField');
+        
+        serviceSelect?.addEventListener('change', function() {
+            if (this.value === 'wash-fold') {
+                weightField.classList.remove('hidden');
+            } else {
+                weightField.classList.add('hidden');
+            }
+        });
+        
+        // ZIP code checker
+        const checkZipBtn = document.getElementById('checkZipBtn');
+        const zipCheckInput = document.getElementById('zipCheckInput');
+        const zipCheckResult = document.getElementById('zipCheckResult');
+        const validZips = ['10001', '10002', '90210', '60601', '94105', '10003', '10004', '11201'];
+        
+        checkZipBtn?.addEventListener('click', () => {
+            const zip = zipCheckInput.value.trim();
+            if (!zip) {
+                zipCheckResult.innerHTML = '<span class="text-red-500"><i class="bi bi-exclamation-circle"></i> Please enter a ZIP code</span>';
+                return;
+            }
+            if (validZips.includes(zip)) {
+                zipCheckResult.innerHTML = '<span class="text-green-600"><i class="bi bi-check-circle-fill"></i> Great! We serve your area. Free pickup available.</span>';
+            } else {
+                zipCheckResult.innerHTML = '<span class="text-orange-500"><i class="bi bi-clock-history"></i> We\'re expanding soon! Contact us for updates.</span>';
+            }
+        });
+        
+        // Set minimum date for pickup
+        const tomorrow = new Date();
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        const dateInput = document.getElementById('pickupDate');
+        if (dateInput) {
+            dateInput.min = tomorrow.toISOString().split('T')[0];
+        }
+        
+        // Form validation and submission
+        const pickupForm = document.getElementById('pickupForm');
+        const successModal = document.getElementById('successModal');
+        
+        function showError(input, message) {
+            const errorDiv = input.nextElementSibling;
+            if (errorDiv && errorDiv.classList.contains('error-message')) {
+                errorDiv.textContent = message;
+                errorDiv.classList.remove('hidden');
+            }
+            input.classList.add('border-red-500');
+        }
+        
+        function clearError(input) {
+            const errorDiv = input.nextElementSibling;
+            if (errorDiv && errorDiv.classList.contains('error-message')) {
+                errorDiv.classList.add('hidden');
+            }
+            input.classList.remove('border-red-500');
+        }
+        
+        function validateField(input) {
+            if (!input.value.trim()) {
+                showError(input, 'This field is required');
+                return false;
+            }
+            if (input.type === 'email' && !input.value.includes('@')) {
+                showError(input, 'Enter a valid email');
+                return false;
+            }
+            if (input.id === 'pickupPhone' && input.value.length < 10) {
+                showError(input, 'Enter a valid phone number');
+                return false;
+            }
+            clearError(input);
+            return true;
+        }
+        
+        pickupForm?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const requiredFields = ['pickupName', 'pickupPhone', 'pickupEmail', 'pickupAddress', 'pickupDate', 'pickupTime', 'pickupService'];
+            let isValid = true;
+            
+            requiredFields.forEach(fieldId => {
+                const field = document.getElementById(fieldId);
+                if (!validateField(field)) isValid = false;
+            });
+            
+            if (serviceSelect.value === 'wash-fold') {
+                const weight = document.getElementById('pickupWeight')?.value;
+                if (!weight || weight <= 0) {
+                    isValid = false;
+                    alert('Please enter estimated weight for Wash & Fold service');
+                }
+            }
+            
+            if (isValid) {
+                alert(`✅ Pickup Scheduled!\n\nThank you ${document.getElementById('pickupName').value}!\n\nPickup: ${document.getElementById('pickupDate').value} at ${document.getElementById('pickupTime').options[document.getElementById('pickupTime').selectedIndex]?.text}\nService: ${serviceSelect.options[serviceSelect.selectedIndex]?.text}\n\nWe'll send confirmation to ${document.getElementById('pickupEmail').value}`);
+                
+                // Reset form
+                pickupForm.reset();
+                weightField.classList.add('hidden');
+            }
+        });
+        
+        // FAQ accordion
+        document.querySelectorAll('.faq-question').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const answer = btn.nextElementSibling;
+                answer.classList.toggle('hidden');
+                const icon = btn.querySelector('i:last-child');
+                icon.classList.toggle('bi-chevron-down');
+                icon.classList.toggle('bi-chevron-up');
+            });
+        });
+    </script>
+</body>
+
+</html>
